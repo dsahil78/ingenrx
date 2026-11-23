@@ -10,7 +10,9 @@ Run `npm run dev`, then visit http://localhost:4173.
 
 - Publication copy: `content/website-copy.txt`
 - Page templates: `build.py`
+- Homepage opening sections: `design.py`
 - Styling: `dist/assets/style.css`
+- Redesigned header and opening sections: `dist/assets/opening.css`
 - Navigation and inquiry interactions: `dist/assets/site.js`
 - Logo: `dist/assets/logo.svg`
 
@@ -29,6 +31,10 @@ A server-side form delivery integration can be added later if desired. Form draf
 ## Design and content
 
 The supplied brand palette is purple #4328B7, navy #101535, orange #FF7900, and slate #8D99AE. Geometric artwork follows the brand presentation. Appinventiv informed the scale of typography, navigation hierarchy, and service-led page structure. Project examples are explicitly illustrative. No client results, endorsements, or testimonials were invented.
+
+The revised opening is inspired by https://dribbble.com/shots/27190003-Corporate-Website-Design-for-Digital-Transformation: floating navigation, a full-width photo hero, selectable service tabs, an editorial introduction, and layered service accordions. Breadcrumbs are omitted throughout the site. The photographs are illustrative stock imagery.
+
+Hero photograph: https://images.unsplash.com/photo-1522071820081-009f0129c71c (downloaded and served locally).
 
 Workplace photograph: https://images.unsplash.com/photo-1497366754035-f200968a6e72 (served from a local downloaded asset). Typography uses Google Fonts with local system fallbacks.
 
