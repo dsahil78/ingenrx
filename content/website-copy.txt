@@ -1,7 +1,7 @@
 INGENrx Website Copy
 Publication copy for the North American website
 Main navigation
-Home • About • Services • Industries • Project Examples • Insights • Contact
+Home • About • Services • Industries • Our Projects • Insights • Contact
 Home
 /  •  SEO title: Digital and Process Transformation Consulting | INGENrx
 Improve how your business works
@@ -16,7 +16,7 @@ Founded in 2019, INGENrx has a presence in the United States, Canada, and India.
 Buttons  Explore industries
 See how we approach common projects
 Explore how a team could improve an online journey, reduce delays in a workflow, or test AI for a repeat task. Each example shows what to measure.
-Buttons  Explore project examples
+Buttons  Explore our projects
 Where should we start
 Tell us what you want to improve or build. We’ll discuss the outcome, what’s getting in the way, and where it makes sense to start.
 Buttons  Book a discovery call
@@ -32,7 +32,7 @@ Deliver in steps  Set priorities, agree on owners, and test changes with the peo
 Track adoption and hand over  Review results against the baseline. Agree on who will own the change and how it will be maintained.
 The teams we support
 We have worked with Marketing, Sales, HR, Procurement, Compliance, IT, and Operations. We can focus on a single workflow or coordinate a program that spans several teams.
-Buttons  Book a discovery call  •  Explore project examples
+Buttons  Book a discovery call  •  Explore our projects
 Services
 /services  •  SEO title: Digital and Business Transformation Services | INGENrx
 Find the right support for your next change
@@ -246,8 +246,8 @@ Compliance  Clarify review steps, responsibilities, and where supporting records
 IT  Prioritize infrastructure and product changes. Track dependencies, service quality, and delivery risks.
 Operations  Reduce delays, repeated work, and exceptions in day-to-day workflows.
 Buttons  Explore services  •  Book a discovery call
-Project Examples
-/project-examples  •  SEO title: Transformation Project Examples | INGENrx
+Our Projects
+/project-examples  •  SEO title: Our Projects | INGENrx
 What a project can look like
 These illustrative examples show how we would approach three common challenges and how we would measure progress.
 Make online checkout easier  Pinpoint where customers abandon checkout and test changes to the purchase journey.
@@ -307,4 +307,4 @@ Success message: Thanks for reaching out. We’ve received your message.
 Error message: Your message couldn’t be sent. Please try again.
 Shared footer
 INGENrx helps organizations improve processes, build digital products, and adopt AI. Founded in 2019. Present in the United States, Canada, and India.
-Services • Industries • Project Examples • Insights • About • Contact
+Services • Industries • Our Projects • Insights • About • Contact

@@ -3,7 +3,8 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "build": "python3 build.py",
+    "build": "python3 build.py && python3 check.py",
+    "predev": "npm run build",
     "dev": "python3 -m http.server 4173 --directory dist",
     "check": "python3 check.py"
   }

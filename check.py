@@ -4,6 +4,14 @@ from urllib.parse import urlsplit
 
 root = Path(__file__).parent / 'dist'
 errors = []
+expected_routes = [line.split('  •')[0].strip() for line in
+                   (root.parent / 'content/website-copy.txt').read_text().splitlines()
+                   if line.startswith('/')]
+for route in expected_routes:
+    if not (root / route.strip('/') / 'index.html').is_file():
+        errors.append(f'Missing generated page: {route}')
+if not (root / '404.html').is_file():
+    errors.append('Missing custom 404 page')
 class Check(HTMLParser):
     def __init__(self, source):
         super().__init__(); self.source = source; self.h1 = 0; self.ids = set(); self.fragments = []

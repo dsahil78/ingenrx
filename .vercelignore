@@ -1,0 +1,10 @@
+.git/
+.openai/
+.vercel/
+node_modules/
+__pycache__/
+dist/
+browser_check.py
+*.tar.gz
+.DS_Store
+.env*.local
