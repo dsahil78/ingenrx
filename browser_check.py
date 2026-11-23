@@ -116,14 +116,23 @@ with sync_playwright() as p:
     rotation = browser.new_page(viewport={'width':1440,'height':900}, reduced_motion='no-preference')
     rotation.clock.install()
     rotation.goto('http://localhost:4173/', wait_until='networkidle')
+    photos = rotation.locator('.hero-photograph')
+    assert photos.count() == 3
+    assert photos.evaluate_all('images => new Set(images.map(image => image.currentSrc)).size') == 3
+    assert photos.evaluate_all('images => images.every(image => image.complete && image.naturalWidth > 0)')
+    def active_photo():
+        return rotation.locator('.hero-photograph.is-current').get_attribute('data-hero-photo')
     def active_slide():
         return rotation.locator('.hero-tab[aria-selected=true]').get_attribute('data-slide')
     assert active_slide() == 'business'
+    assert active_photo() == 'business'
     for expected in ('digital', 'ai', 'business'):
         rotation.clock.run_for(6100)
         assert active_slide() == expected, 'Hero should cycle every six seconds'
+        assert active_photo() == expected, 'Hero image should follow the active slide'
     assert rotation.locator('.hero-playback').count() == 0
     rotation.locator('#hero-tab-ai').click()
+    assert active_photo() == 'ai'
     rotation.clock.run_for(13000)
     assert active_slide() == 'ai', 'Interaction with the tabs must pause rotation'
     rotation.mouse.move(10, 10)

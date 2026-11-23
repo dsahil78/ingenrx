@@ -104,6 +104,7 @@ nav?.addEventListener('focusout', () => {
 });
 const config = window.INGENRX_CONFIG || {};
 const heroTabs = [...document.querySelectorAll('.hero-tab')];
+const heroPhotos = [...document.querySelectorAll('.hero-photograph')];
 const heroSlides = {
   business: {
     title: 'Improve how<br>your business<br><em>works.</em>',
@@ -122,6 +123,18 @@ const heroSlides = {
   }
 };
 let restartHeroRotation = () => {};
+function showHeroPhoto(photo) {
+  if (!photo?.complete || !photo.naturalWidth) return;
+  heroPhotos.forEach(item => item.classList.toggle('is-current', item === photo));
+}
+
+heroPhotos.forEach(photo => {
+  photo.addEventListener('load', () => {
+    const activeTab = heroTabs.find(tab => tab.getAttribute('aria-selected') === 'true');
+    if (photo.dataset.heroPhoto === activeTab?.dataset.slide) showHeroPhoto(photo);
+  });
+});
+
 function selectHeroTab(tab, manual = true) {
   const slide = heroSlides[tab.dataset.slide];
   heroTabs.forEach(item => {
@@ -133,6 +146,7 @@ function selectHeroTab(tab, manual = true) {
   document.querySelector('#hero-description').innerHTML = slide.description;
   const link = document.querySelector('#hero-service-link');
   link.href = slide.link; link.textContent = slide.label;
+  showHeroPhoto(heroPhotos.find(photo => photo.dataset.heroPhoto === tab.dataset.slide));
   if (manual) restartHeroRotation();
 }
 heroTabs.forEach((tab, index) => {
