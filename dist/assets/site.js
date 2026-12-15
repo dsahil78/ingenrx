@@ -108,12 +108,12 @@ const heroPhotos = [...document.querySelectorAll('.hero-photograph')];
 const heroSlides = {
   business: {
     title: 'Improve how<br>your business<br><em>works.</em>',
-    description: 'Simplify processes. Build digital products. Put AI to work.<br> We turn your next challenge into a practical way forward.',
+    description: 'We help teams redesign workflows, launch digital products, and test AI in everyday operations.',
     link: '/services/', label: 'Explore our services'
   },
   digital: {
     title: 'Build digital<br>experiences<br><em>that work.</em>',
-    description: 'Build a new digital product or improve one people already use. From the first idea to a release that makes a difference.',
+    description: 'Design and launch websites, mobile apps, and storefronts around the tasks your customers need to complete.',
     link: '/services/digital-transformation/', label: 'Explore digital transformation'
   },
   ai: {
@@ -201,39 +201,62 @@ if (heroTabs.length) {
 }
 if (config.bookingUrl && /^https:\/\//.test(config.bookingUrl)) {
   document.querySelectorAll('a').forEach(link => {
-    if (link.textContent.trim() === 'Book a discovery call') {
+    if (['Request a discovery call', 'Book a discovery call'].includes(link.textContent.trim())) {
       link.href = config.bookingUrl;
+      link.textContent = 'Book a discovery call';
       link.hidden = false;
     }
   });
 }
 const form = document.querySelector('#contact-form');
 if (form) {
-  let draft = '';
-  if (config.contactEmail) {
-    document.querySelector('#form-note').textContent = 'This opens your email app with your inquiry ready to send.';
-    document.querySelector('#submit-inquiry').textContent = 'Prepare email';
-  }
-  form.addEventListener('submit', event => {
+  const fields = form.querySelector('fieldset');
+  const button = form.querySelector('button[type="submit"]');
+  const status = document.querySelector('#inquiry-status');
+  const fallback = 'We couldn’t send your inquiry. Please try again or email us directly.';
+  let submissionId;
+
+  form.addEventListener('input', () => {
+    submissionId = undefined;
+    status.textContent = '';
+  });
+  form.addEventListener('submit', async event => {
     event.preventDefault();
-    if (!form.reportValidity()) return;
-    const fields = new FormData(form);
-    draft = `INGENrx discovery inquiry\n\nName: ${fields.get('name')}\nWork email: ${fields.get('email')}\nOrganization: ${fields.get('organization')}\n\nWhat I would like help with:\n${fields.get('message')}`;
-    document.querySelector('#inquiry-preview').textContent = draft;
-    document.querySelector('#form-result').hidden = false;
-    if (config.contactEmail) {
-      document.querySelector('#result-note').textContent = 'Your draft is ready in your email app. Send it there to complete your inquiry, or save a copy below.';
-      window.location.href = `mailto:${encodeURIComponent(config.contactEmail)}?subject=${encodeURIComponent('Discovery call inquiry — ' + fields.get('organization'))}&body=${encodeURIComponent(draft)}`;
+    if (fields.disabled || !form.reportValidity()) return;
+
+    submissionId ??= crypto.randomUUID();
+    const data = Object.fromEntries(new FormData(form));
+    fields.disabled = true;
+    button.textContent = 'Sending…';
+    status.textContent = 'Sending your inquiry…';
+    status.classList.remove('is-error');
+
+    try {
+      const result = await fetch(form.action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...data, submissionId }),
+        signal: AbortSignal.timeout(12000),
+      });
+      const payload = await result.json();
+      if (!result.ok) {
+        status.textContent = payload.message || fallback;
+        status.classList.add('is-error');
+        return;
+      }
+      form.reset();
+      submissionId = undefined;
+      status.textContent = payload.message;
+    } catch {
+      status.textContent = fallback;
+      status.classList.add('is-error');
+    } finally {
+      fields.disabled = false;
+      button.textContent = 'Send inquiry';
     }
-    document.querySelector('#form-result').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   });
-  document.querySelector('#download-inquiry').addEventListener('click', () => {
-    const url = URL.createObjectURL(new Blob([draft], { type: 'text/plain;charset=utf-8' }));
-    const link = document.createElement('a'); link.href = url; link.download = 'INGENrx-inquiry.txt'; link.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  });
-  document.querySelector('#copy-inquiry').addEventListener('click', async event => {
-    try { await navigator.clipboard.writeText(draft); event.target.textContent = 'Copied'; }
-    catch { event.target.textContent = 'Select and copy the text above'; }
-  });
+  fetch(form.action, { signal: AbortSignal.timeout(4000) })
+    .then(result => result.ok ? result.json() : null)
+    .then(status => { if (status?.available) form.hidden = false; })
+    .catch(() => { /* The direct email link remains available. */ });
 }

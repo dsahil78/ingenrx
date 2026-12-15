@@ -94,25 +94,45 @@ with sync_playwright() as p:
     page.locator('.nav-dropdown > summary').filter(has_text='Services').click()
     page.get_by_role('navigation').get_by_role('link', name='Process Mapping', exact=True).click()
     assert page.url.endswith('/services/process-mapping/')
+    submissions = []
+    def inquiry_response(route):
+        if route.request.method == 'GET':
+            route.fulfill(json={'available': True})
+            return
+        submissions.append(route.request.post_data_json)
+        if len(submissions) == 1:
+            route.fulfill(status=502, json={'message': 'Please try again or email us directly.'})
+        else:
+            route.fulfill(status=200, json={'message': 'Thanks. Your inquiry has been sent.'})
+    page.route('**/api/inquiry/', inquiry_response)
     page.goto('http://localhost:4173/contact/')
     page.get_by_label('Name', exact=True).fill('Test visitor')
     page.get_by_label('Work email').fill('test@example.com')
     page.get_by_label('Organization', exact=True).fill('Example company')
     page.get_by_label('What would you like help with?').fill('We want to simplify onboarding.')
-    page.get_by_role('button', name='Prepare inquiry', exact=True).click()
-    assert page.locator('#form-result').is_visible()
-    with page.expect_download() as info:
-        page.get_by_role('button', name='Download inquiry').click()
-    assert info.value.suggested_filename == 'INGENrx-inquiry.txt'
-    print('Mobile navigation and contact inquiry download passed.')
-    for file in Path('dist').rglob('index.html'):
+    button = page.get_by_role('button', name='Send inquiry', exact=True)
+    status = page.locator('#inquiry-status')
+    button.click()
+    status.get_by_text('Please try again or email us directly.').wait_for()
+    assert page.get_by_label('Organization').input_value() == 'Example company'
+    button.click()
+    status.get_by_text('Thanks. Your inquiry has been sent.').wait_for()
+    assert page.locator('#contact-email').get_attribute('href') == 'mailto:sahild@ingenrx.com'
+    assert submissions[0] == submissions[1]
+    assert submissions[1]['organization'] == 'Example company'
+    assert submissions[1]['email'] == 'test@example.com'
+    assert page.get_by_label('Organization').input_value() == ''
+    page.unroute('**/api/inquiry/', inquiry_response)
+    print('Mobile navigation, inquiry submission, retry, and field reset passed.')
+    pages = list(Path('dist').rglob('index.html'))
+    for file in pages:
         route = '/' + str(file.parent.relative_to('dist')).replace('.', '').strip('/')
         page.goto('http://localhost:4173'+route+'/', wait_until='domcontentloaded')
         assert page.locator('h1').count() == 1, route
         assert page.locator('.breadcrumbs').count() == 0, route
         assert page.evaluate('document.documentElement.scrollWidth') <= 390, f'Overflow: {route}'
     assert not errors, errors
-    print('All 29 pages passed mobile overflow and heading checks; no JavaScript errors.')
+    print(f'All {len(pages)} pages passed mobile overflow and heading checks; no JavaScript errors.')
     rotation = browser.new_page(viewport={'width':1440,'height':900}, reduced_motion='no-preference')
     rotation.clock.install()
     rotation.goto('http://localhost:4173/', wait_until='networkidle')

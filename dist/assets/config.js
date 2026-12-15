@@ -1,2 +1,2 @@
-// Add your destination email and scheduling URL when ready.
-window.INGENRX_CONFIG = { contactEmail: '', bookingUrl: '' };
+// Add an HTTPS scheduling URL to enable direct booking.
+window.INGENRX_CONFIG = { bookingUrl: '' };

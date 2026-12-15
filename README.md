@@ -1,6 +1,6 @@
 # INGENrx website
 
-A responsive, dependency-free, 29-page static website built from the supplied publication copy. The design uses the official brand colors and an SVG exported from the supplied Illustrator logo. The original brand files remain unchanged.
+A responsive, dependency-free, 32-page static website built from the supplied publication copy. The design uses the official brand colors and an SVG exported from the supplied Illustrator logo. The original brand files remain unchanged.
 
 ## Local preview
 
@@ -9,6 +9,7 @@ Requires Node.js/npm and Python 3.9 or later; no additional packages are needed.
 ## Editing
 
 - Publication copy: `content/website-copy.txt`
+- Client case studies: `content/case-studies.json`
 - Page templates: `build.py`
 - Homepage opening sections: `design.py`
 - Styling: `assets/style.css`
@@ -20,25 +21,59 @@ Run `npm run build` after editing source files. This generates all pages, copies
 
 ## Contact configuration
 
-Add your email address and/or HTTPS scheduling URL in `assets/config.js`, then rebuild.
+The contact form posts to the Vercel function at `api/inquiry.mjs`. It sends an email to `sahild@ingenrx.com` through Resend and sets the visitor’s email as the reply-to address. The site does not maintain an inquiry database. The contact page also offers a direct email link.
 
-- `bookingUrl` connects discovery-call buttons to your scheduling service.
-- `contactEmail` makes the inquiry form open the visitor's email app with a prepared message. It does not send automatically.
-- Until these are supplied, visitors can prepare, copy, or download an inquiry. The site clearly states that it has not been sent.
+Verify `ingenrx.com` in Resend, then set `RESEND_API_KEY` as a server-side environment variable in the Vercel project. The default sender is `INGENrx Website <inquiries@ingenrx.com>`. If you verify a separate sending subdomain, set `INQUIRY_FROM_EMAIL` to an address on that domain. Use `npx vercel dev` for local testing with the function. `npm run dev` serves the static frontend for preview.
 
-A server-side form delivery integration can be added later if desired. Form drafts are not stored or transmitted by this website.
+Set `bookingUrl` in `assets/config.js` to connect discovery-call buttons to an HTTPS scheduling page. With an empty setting, those buttons link to the contact page.
 
 ## Design and content
 
-The supplied brand palette is purple #4328B7, navy #101535, orange #FF7900, and slate #8D99AE. Geometric artwork follows the brand presentation. Appinventiv informed the scale of typography, navigation hierarchy, and service-led page structure. Project examples are explicitly illustrative. No client results, endorsements, or testimonials were invented.
+The supplied brand palette is purple #4328B7, navy #101535, orange #FF7900, and slate #8D99AE. Geometric artwork follows the brand presentation. Appinventiv informed the scale of typography, navigation hierarchy, and service-led page structure. The project pages describe INGENrx client work with client names omitted.
 
-The revised opening is inspired by https://dribbble.com/shots/27190003-Corporate-Website-Design-for-Digital-Transformation: floating navigation, a full-width photo hero, selectable service tabs, an editorial introduction, and layered service accordions. Breadcrumbs are omitted throughout the site. The photographs are illustrative stock imagery.
+The homepage uses a full-width photographic hero with selectable slides for process improvement, digital products, and AI adoption. The photographs are illustrative stock imagery.
 
-Hero photographs: generated editorial images for process improvement, digital product development, and human review of AI. The WebP files are served locally from `assets/hero-process.webp`, `assets/hero-digital.webp`, and `assets/hero-ai.webp`.
+## Photography
 
-Workplace photograph: https://images.unsplash.com/photo-1497366754035-f200968a6e72 (served from a local downloaded asset). Typography uses Google Fonts with local system fallbacks.
+Photographs are illustrative and served locally as WebP under the [Pexels license](https://www.pexels.com/license/). The project photos illustrate the type of work described.
+
+| Asset | Source |
+| --- | --- |
+| hero-process | [Workshop at a whiteboard](https://www.pexels.com/photo/people-having-a-meeting-9301243/) |
+| hero-digital-slide | [Developers reviewing code](https://www.pexels.com/photo/men-working-on-a-computer-7988742/) |
+| hero-ai-slide | [Person using ChatGPT on a laptop](https://www.pexels.com/photo/man-using-chatgpt-16094046/) |
+| hero-digital | [Pexels photo 8353833](https://www.pexels.com/photo/8353833/) |
+| hero-ai | [Pexels photo 7653571](https://www.pexels.com/photo/7653571/) |
+| stock-team | [Pexels photo 3184338](https://www.pexels.com/photo/3184338/) |
+| stock-industries | [Pexels photo 7511751](https://www.pexels.com/photo/7511751/) |
+| web-development | [Pexels photo 6483627](https://www.pexels.com/photo/6483627/) |
+| mobile-app-development | [Pexels photo 17775035](https://www.pexels.com/photo/17775035/) |
+| product-management-development | [Pexels photo 7710218](https://www.pexels.com/photo/7710218/) |
+| digital-marketing-seo | [Pexels photo 7109316](https://www.pexels.com/photo/7109316/) |
+| ecommerce | [Pexels photo 7857532](https://www.pexels.com/photo/7857532/) |
+| process-mapping | [Pexels photo 15543046](https://www.pexels.com/photo/15543046/) |
+| process-improvement | [Pexels photo 8485866](https://www.pexels.com/photo/8485866/) |
+| infrastructure-optimization | [Pexels photo 5480781](https://www.pexels.com/photo/5480781/) |
+| esg-reporting | [Pexels photo 26806048](https://www.pexels.com/photo/26806048/) |
+| program-project-management | [Pexels photo 7495649](https://www.pexels.com/photo/7495649/) |
+| life-sciences | [Pexels photo 4031416](https://www.pexels.com/photo/4031416/) |
+| legal | [Pexels photo 6077447](https://www.pexels.com/photo/6077447/) |
+| consumer-goods-retail | [Pexels photo 7289719](https://www.pexels.com/photo/7289719/) |
+| government | [Pexels photo 15210251](https://www.pexels.com/photo/15210251/) |
+| professional-services | [Pexels photo 7688339](https://www.pexels.com/photo/7688339/) |
+| information-technology | [Pexels photo 4597280](https://www.pexels.com/photo/4597280/) |
+| visa-application-tracking | [Pexels photo 7654450](https://www.pexels.com/photo/7654450/) |
+| shopify-storefront | [Pexels photo 3735623](https://www.pexels.com/photo/3735623/) |
+| sports-club-booking | [Pexels photo 28320723](https://www.pexels.com/photo/28320723/) |
+| online-checkout | [Pexels photo 6994285](https://www.pexels.com/photo/6994285/) |
+| customer-onboarding | [Pexels photo 6814360](https://www.pexels.com/photo/6814360/) |
+| ai-request-intake | [Pexels photo 16094047](https://www.pexels.com/photo/16094047/) |
+
+Typography uses Google Fonts with local system fallbacks.
 
 ## Deploy on Vercel
+
+The build uses `https://ingenrx.com` for canonical links, link previews, and `sitemap.xml`. Set the optional build environment variable `SITE_URL` to override that HTTPS origin.
 
 Import the website repository into Vercel. The checked-in `vercel.json` configures:
 
@@ -51,7 +86,7 @@ Import the website repository into Vercel. The checked-in `vercel.json` configur
 
 Use the folder containing `vercel.json` as the Vercel Root Directory. If the imported repository is this `ingenrx-site` folder, leave Root Directory at its default (`.`). If your repository contains the parent `IngenRX` folder, select `ingenrx-site` instead.
 
-Vercel's build image includes Python, used only during the static build. There are no runtime Python functions, server processes, or hosting-specific APIs. All 29 page routes are exported as directories containing `index.html`. `trailingSlash: true` matches the site's links, so nested URLs such as `/services/digital-transformation/web-development/` can be loaded directly. The root `404.html` supplies the not-found page; there is no catch-all homepage rewrite.
+Vercel's build image includes Python for the static build. The contact form runs on a Node.js Vercel Function. All 32 page routes are exported as directories containing `index.html`. `trailingSlash: true` matches the site's links, so nested URLs such as `/services/digital-transformation/web-development/` can be loaded directly. The root `404.html` supplies the not-found page.
 
 You can also deploy from this folder using the Vercel CLI:
 
@@ -65,7 +100,7 @@ Authenticate and select your Vercel account/project when prompted. This creates 
 npx vercel --prod
 ```
 
-No environment variables are required. The contact form continues to prepare drafts until you supply the email or scheduling destination in `assets/config.js`. Configuration in that file is public browser configuration; do not add secrets there.
+The static pages build without credentials. Set `RESEND_API_KEY` in Vercel before enabling form delivery. The optional booking URL in `assets/config.js` is public browser configuration.
 
 `.vercelignore` excludes generated output, local tooling, and `.openai` metadata from CLI source uploads. Vercel rebuilds the site from source and serves only `dist/`. Existing `.openai/hosting.json` is retained for the earlier private Sites deployment and is not needed by Vercel.
 

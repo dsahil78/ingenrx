@@ -32,6 +32,9 @@ Deliver in steps  Set priorities, agree on owners, and test changes with the peo
 Track adoption and hand over  Review results against the baseline. Agree on who will own the change and how it will be maintained.
 The teams we support
 We have worked with Marketing, Sales, HR, Procurement, Compliance, IT, and Operations. We can focus on a single workflow or coordinate a program that spans several teams.
+## Working alongside your team
+A project usually needs a business owner who can decide what should change and people who know how the work gets done. We bring those groups together early, then use regular reviews to surface decisions while there is still time to act on them.
+We can help make the case for a change, lead a defined implementation, or coordinate several workstreams through launch. At handover, we agree who owns the workflow, how to measure it, and where to find the decisions and materials your team will need.
 Buttons  Book a discovery call  •  Explore our projects
 Services
 /services  •  SEO title: Digital and Business Transformation Services | INGENrx
@@ -49,139 +52,271 @@ For example, if customer onboarding is slow, we can map the handoffs, simplify a
 Buttons  Book a discovery call
 Digital Transformation
 /services/digital-transformation  •  SEO title: Digital Transformation Consulting | INGENrx
-Make digital easier for your customers and your team
-Build a new digital product or improve one that people already use. We help you decide what to build, test it with users, and measure how it performs after launch.
-Web development  Build a website or portal that makes it easy to find information and take the next step.
-Mobile app development  Build native iOS and Android apps or assess whether a shared codebase fits your needs.
-Product management and development  Turn an idea or backlog into a roadmap, a usable release, and a plan for what comes next.
-Digital marketing and SEO  Help the right audience find you and see which channels bring qualified leads or sales.
-eCommerce  Improve the journey from product discovery to checkout and fulfillment.
-From priorities to launch
-We start with customer needs, business goals, and the systems a new experience must connect to. Then we agree on the first release, acceptance criteria, and the measures to track after launch.
-What success can look like
-Choose a measure that fits the project, such as the task completion rate, qualified inquiries per month, or checkout conversion.
-Buttons  Book a discovery call
+Turn a customer or business need into a digital product
+We help you decide what to build, design an experience around real users, and deliver a first release your team can operate and improve.
+## What you get
+A release plan tied to a business outcome  Know which customer journey or operational problem the first release will address, what the release needs to include, and how you’ll judge whether it worked.
+A product your users can try  Depending on scope, we deliver a validated prototype or a working release, with the integrations and acceptance checks agreed up front.
+A plan for launch and ownership  Your team knows how to operate the product, monitor the actions that matter, and prioritize the work that follows launch.
+## What we do
+Web development  Build a public website, redesign an existing site, or create a portal that lets people complete a task without contacting your team.
+Mobile app development  Build an app around actions people need on the go, from signing in and booking a session to checking an appointment.
+Product management and development  Validate a product idea, set priorities, and turn requirements into testable releases.
+Digital marketing and SEO  Improve how customers discover your business and measure which pages and campaigns generate useful inquiries.
+eCommerce  Design or improve the path from product discovery and checkout to inventory, fulfillment, and returns.
+## How we deliver
+Agree on the first journey  Talk with users and staff, review how the work happens today, and agree on one outcome the first release needs to achieve.
+Prototype and build  Test the experience, confirm what needs to connect to existing systems, and review working versions with the teams who will use them.
+Launch and learn  Run acceptance checks, hand over support responsibilities, and review early usage to decide what should change next.
+## What this can look like
+A business receives regular calls from customers asking about application status. We would first trace how the status is recorded and who is allowed to see it. A first release could let customers see the latest status and help staff identify stalled applications. The team could track usage of the status view and changes in status-related inquiries.
+## Common questions
+Can we start with discovery before committing to a build?  Yes. We can assess one journey, test a prototype, and identify what it would take to build and launch the product. That gives you a basis for scoping implementation.
+Can you work with our existing systems?  We review what you have and assess how it can be extended or integrated. That review helps us identify practical options and where added work or access is needed.
+Buttons  Explore web development  •  Explore product management and development
 Web Development
-/services/digital-transformation/web-development  •  SEO title: Web Development Services | INGENrx
-Build a website that helps visitors take action
-Whether you need a new site, a redesign, or a customer portal, we help you make the most important tasks easy to find and complete.
-What we can help with
-Structure and design  Organize pages around what visitors need. Design for desktop and mobile use.
-Build and integration  Develop the site or portal, set up content editing, and connect forms or other approved systems.
-Testing and launch  Check key journeys, redirects, accessibility, and performance. Give your team a clear handover for updates.
-What you can track
-Track contact form completion or median page load time.
-Buttons  Book a discovery call  •  Explore digital marketing and SEO
+/services/digital-transformation/web-development  •  SEO title: Website Design, Development & Customer Portals | INGENrx
+Build a website your customers can use and your team can manage
+We design and build marketing websites, redesign existing sites, and develop customer portals. We can take the project from structure and design through development, testing, migration, and handover.
+## What you get
+A responsive site built around your goals  Page layouts, navigation, and forms designed around the actions visitors need to take, such as requesting a quote, comparing services, or finding an account update.
+Content your team can publish  A content management system and reusable page sections where the scope includes editing. Your team gets guidance on how to publish, review, and update content.
+A tested launch and a clear handover  The agreed pages, forms, and integrations, checked on representative devices. For a redesign, we can also prepare redirects, content migration checks, and guidance for maintaining the site.
+## What we do
+New marketing websites  Plan the page structure, create reusable templates, and build service pages, landing pages, and inquiry journeys. Connect forms to the agreed destination and define the analytics events that show whether visitors complete the intended action.
+Website redesigns and migrations  Review the content, traffic, and journeys the current site supports. Agree which pages to retain, consolidate, or retire, then plan redirects and migration with a launch checklist.
+Customer portals and web applications  Design signed-in journeys such as checking a request status, submitting documents, or managing bookings. Define user roles, permissions, and data integrations before development.
+## How we deliver
+Discovery and scope  Review your current site or brief, talk through the actions each audience needs to take, and agree on site structure, integrations, content ownership, and what counts as ready for launch.
+Design and development  Review wireframes and responsive designs before building priority templates. Preview changes as we build so your team can review the content, editing workflow, and connected systems.
+Testing and launch  Check key forms and interactions, keyboard navigation, mobile layouts, and agreed performance targets. Review redirects and tracking where applicable, then hand over the site and editing instructions.
+## What this can look like
+A professional services firm wants its site to generate better inquiries while giving Marketing the ability to publish new service pages. A project could include a clearer service structure, reusable page templates, an inquiry form with the right qualifying fields, and tracking for submitted forms. After launch, the team could review inquiry quality and see which service pages lead to a conversation.
+## Common questions
+What do we need to provide before the project starts?  Bring your current site or a brief, brand materials, and examples of the actions customers need to complete. If we’re redesigning an existing site, analytics and publishing access help us assess what to carry over.
+Can you redesign the site and keep our current platform?  We can review your current CMS, hosting, and integrations before recommending a build. We’ll discuss what can be reused, what needs attention, and what changing platforms would involve.
+What happens to our existing URLs and content?  We agree what to migrate, revise, or retire. Where URLs change, we map redirects, check priority pages, and verify the main journeys and tracking after launch.
+Buttons  Explore digital marketing and SEO  •  Explore digital transformation
 Mobile App Development
 /services/digital-transformation/mobile-app-development  •  SEO title: Mobile App Development | INGENrx
-Build an app around what users need on the go
-Launch a new mobile app or improve an existing one. We help you choose between native iOS and Android development and a shared approach based on user needs, device features, and the effort to maintain it.
-What we can help with
-Scope and design  Map core tasks and test prototypes before committing to the full build.
-Development and testing  Build key features, connect required systems, and test on representative devices.
-Launch and iteration  Prepare for release, set up usage tracking, and prioritize updates based on feedback.
-What you can track
-Track first-time setup completion or 30-day retention.
-Buttons  Book a discovery call  •  Explore product management and development
+Build an app people can use for the task at hand
+We design and develop mobile apps for customers, members, and staff. We help you define the first complete journey and choose between native development and a shared codebase.
+## What you get
+A defined first release  A scope and prototype that show how users complete the main task, what the app needs from other systems, and how it should respond when things go wrong.
+A tested mobile build  The agreed iOS and Android features and integrations, tested on representative devices and operating systems for the scope.
+A release and support handover  Store submission preparation where included, plus release notes, ownership details, and a plan for monitoring usage, crashes, and feedback.
+## What we do
+Customer and member apps  Design experiences for browsing availability, booking and managing sessions, receiving updates, and using an account while on the move.
+Internal mobile tools  Give field or operations teams a way to capture information, check assignments, or update work from a phone. Assess which tasks need to tolerate an interrupted connection.
+Existing app improvements  Review onboarding, errors, and gaps in the current journey. Use usage data and feedback to prioritize a targeted update or a larger rebuild.
+## How we deliver
+Select the mobile approach  Compare platform options using required device capabilities, operating systems, integration needs, and how you expect to maintain the app.
+Prototype the core task  Test flows with users, covering account setup, a typical action, and failure cases such as unavailable slots or interrupted requests.
+Build and prepare for release  Connect the agreed systems, test features on devices, and check that usage and error information will reach the team responsible after release.
+## What this can look like
+A fitness club wants members to see current class availability and book from their phones. A first release could include sign-in, a session timetable, reservations, and clear confirmation. Testing would also cover a class filling up during booking and a session that staff need to cancel.
+## Common questions
+Should we build native apps or use a shared codebase?  That depends on device features, release requirements, and how your team will maintain the app. We review those trade-offs during scoping.
+Can you help improve an app we already launched?  Yes. We can start by reviewing user feedback, usage data, the current technical setup, and the issue you most want to fix.
+Buttons  Explore product management and development
 Product Management and Development
 /services/digital-transformation/product-management-development  •  SEO title: Product Management and Development | INGENrx
-Decide what to build and get it into users’ hands
-We help founders and established teams validate ideas, prioritize a roadmap, and deliver useful releases. Start with a product concept, a crowded backlog, or a release that needs better coordination.
-What we can help with
-Product discovery  Identify who the product serves, what users need, and which assumptions to test.
-Planning and development  Define a first release, prioritize the backlog, and turn requirements into features your team can test.
-Release and learning  Plan the rollout, track usage, and use feedback to decide what to improve next.
-What you can track
-Track time to first release or active use of the target feature.
-Buttons  Book a discovery call  •  Explore program and project management
+Decide what to build and turn it into a release
+We help founders and established product teams validate ideas, prioritize a backlog, and deliver software people can use. Start with a concept, an existing product, or a release that needs better coordination.
+## What you get
+A clear product direction  The user problem, intended audience, evidence behind the priority, and an outcome you can review after launch.
+A testable release scope  A prototype or prioritized backlog with user journeys, acceptance criteria, and dependencies that affect what can ship.
+A release and learning plan  Working software where development is in scope, plus a plan to measure adoption, collect feedback, and decide what to improve.
+## What we do
+Product discovery  Interview users and staff, examine the workarounds people use, and test the riskiest assumptions before you commit to development.
+Roadmap and backlog planning  Decide which journey needs to work end to end in the first release. Turn priorities into requirements the delivery team can estimate, build, and test.
+Product delivery  Coordinate design, engineering, testing, and launch reviews. Use demos and user feedback to make scope and sequencing decisions as the product takes shape.
+## How we deliver
+Agree on the decision at hand  Define what you need to learn or release and agree which business and user signals will guide the work.
+Test the idea in context  Put a prototype or early build in front of users with a realistic task. Use the results to work out what belongs in the first release.
+Plan the rollout  Agree acceptance checks, launch ownership, and how to collect early feedback before committing to the next round of work.
+## What this can look like
+A team wants to replace a shared spreadsheet with a service request tool. The first release could let staff submit a request, assign it to an owner, and see its status. Reporting and more detailed rules could follow once the team confirms that staff use the new workflow.
+## Common questions
+Can you work with our product and engineering team?  Yes. We can own a defined piece of discovery or delivery, or work alongside your team on roadmap, backlog, and release decisions.
+What if we only have a product idea?  Bring the audience, the problem you believe they face, and what you know so far. We can test those assumptions and recommend what to validate next.
+Buttons  Explore program and project management  •  Explore web development
 Digital Marketing and SEO
 /services/digital-transformation/digital-marketing-seo  •  SEO title: Digital Marketing and SEO | INGENrx
-Help the right customers find you
-Make it easier for potential customers to discover your business, understand your offer, and take the next step. We connect search, content, campaigns, and website measurement to the results your team cares about.
-What we can help with
-Search and content  Review search demand and site health. Improve priority pages, content, and search visibility.
-Campaigns and landing pages  Align messaging, offers, and landing pages with the audience you want to reach.
-Measurement  Track meaningful actions, review lead quality with Sales, and identify what to test next.
-What you can track
-Track qualified organic leads per month or cost per qualified lead.
-Buttons  Book a discovery call  •  Explore web development
+Help more of the right customers find and contact you
+We review how customers discover your business, what they see when they arrive, and where they stop. We use that evidence to prioritize improvements to search visibility, content, campaigns, and inquiry tracking.
+## What you get
+A focused search and site review  A prioritized list of the technical, content, and usability issues that affect your most important pages.
+A plan for priority pages and campaigns  Recommendations for page topics, content changes, landing page structure, and campaign tests connected to what prospective customers actually need.
+A measurement plan  Agreed events for inquiries or sales, baselines where data is available, and a way to review lead quality with your team.
+## What we do
+Technical SEO and redesign support  Review crawlability, internal links, redirects, indexing signals, and priority pages. For a redesign, identify valuable URLs and check what needs to be carried over after launch.
+Search content and service pages  Assess what your audience searches for and what questions they need answered before taking action. Use the findings to improve existing pages and brief any new content.
+Campaign and landing page optimization  Align an offer and its landing page with the audience and search intent. Check how people move from the campaign to an inquiry or purchase.
+## How we deliver
+Establish a baseline  Review the search, website, and inquiry data you have and agree on how to recognize a qualified lead.
+Prioritize and implement  Turn findings into a list of changes with owners and clear reasons. We can help implement site changes where included in the engagement.
+Review and refine  Compare the relevant traffic and actions with the baseline. Review inquiry quality alongside volume before deciding what to test next.
+## What this can look like
+A firm receives traffic to its services pages but few relevant inquiries. We might review search queries, add clearer service and industry copy, simplify the contact journey, and measure which pages produce inquiries that Sales can qualify.
+## Common questions
+Can we start with an audit?  Yes. An audit can give your team a prioritized repair and content plan with clear implementation steps.
+What will we use to judge results?  Choose metrics tied to your objective, such as qualified organic inquiries or cost per qualified lead. We agree on the baseline and review period with you.
+Buttons  Explore web development
 eCommerce
 /services/digital-transformation/ecommerce  •  SEO title: eCommerce Development and Optimization | INGENrx
-Make it easier to buy from you online
-Launch a store or improve the one you have. We help you find friction in product discovery, checkout, and fulfillment so the experience works for customers and your operations team.
-What we can help with
-Storefront  Organize products, simplify navigation, and improve product pages.
-Checkout and operations  Review payments, shipping, inventory, and order handoffs. Connect the systems your store depends on.
-Testing and improvement  Test the purchase journey and use funnel data to prioritize fixes after launch.
-What you can track
-Track checkout completion or order exceptions.
-Buttons  Book a discovery call  •  Explore process improvement
+Create an online store that works from browsing to fulfillment
+We build and improve online stores, including Shopify storefronts. We cover the shopping journey and the operational steps that support it, from catalog and inventory through payments, refunds, and order handoffs.
+## What you get
+A storefront ready for your catalog  Product and collection layouts, navigation, and catalog structure designed around how customers compare and buy.
+A checkout and fulfillment setup  The agreed payment, shipping, inventory, and order flows, with staff roles and manual exceptions defined.
+A tested launch or migration  Test orders and checks for common exceptions, plus migration and redirect guidance where the project includes a move.
+## What we do
+Store design and development  Set up or redesign storefronts, collections, product pages, and content sections. Connect the store to the tools your team needs for daily operations.
+Checkout and order operations  Review payment choices, shipping messages, tracking, and order handoffs. Identify which problems require a storefront change and which come from the underlying workflow.
+Store migrations  Plan how to carry across product data, URLs, and the records, settings, and integrations the business needs after the move.
+## How we deliver
+Trace a complete order  Map how a shopper finds a product, pays, and receives confirmation. Then follow what staff see in inventory and fulfillment.
+Build and test the edge cases  Use test orders to check shipping and payment settings, out-of-stock products, failed payments, and refunds before release.
+Launch and measure  Review checkout completion, order exceptions, and operational feedback once shoppers and staff are using the store.
+## What this can look like
+A retailer has strong product views but shoppers leave after starting checkout. We would review the funnel by device and test where shipping costs, form fields, or payment errors create friction. We could then release a focused change and compare completion rates for comparable traffic.
+## Common questions
+Do you work with Shopify?  Yes. We can scope a Shopify storefront, improvement, or migration based on your catalog and the tools that handle orders and inventory.
+Can you improve the store we already use?  Yes. We can assess the shopping journey and focus on specific changes such as navigation, product pages, checkout, or order handoffs.
+Buttons  Explore process improvement  •  Explore web development
 Process Mapping
 /services/process-mapping  •  SEO title: Process Mapping Consulting | INGENrx
-See how work moves across your business
-When several teams handle one workflow, delays can be hard to trace. We map what happens today so everyone can see the steps, owners, systems, and points where work gets stuck.
-What we can help with
-Capture the current process  Interview the people doing the work and trace how common requests and exceptions move through it.
-Make handoffs visible  Document decisions, approvals, systems, and recurring points of delay or rework.
-Agree on priorities  Review the map with process owners and identify where to measure performance or explore changes.
-What you can track
-Track how many workflows and teams the mapping covers. Record baseline measures for turnaround time, rework, or exceptions.
-Buttons  Book a discovery call  •  Explore process improvement
+See how work really moves across your teams
+We document how people handle a request from start to finish, including where decisions live, which systems they use, and what happens when a case falls outside the usual path.
+## What you get
+A map of the current workflow  See the trigger, steps, approvals, handoffs, and exceptions. The map makes clear who owns each part and where the work moves into another system or team.
+An issue list backed by examples  See where work waits, returns for missing information, or needs manual entries in several tools. Each issue connects to the step at which it occurs.
+A starting point for improvement  Agree which workflows and measures to review first. Where data is available, record turnaround time, rework, and exception volumes as a baseline.
+## What we do
+Trace real examples  Interview people who perform the work and follow routine and atypical requests across teams. Identify where the written procedure and day-to-day practice differ.
+Document decisions and ownership  Capture why approvals occur, which records are needed, and what a team expects to receive before it can start the next step.
+Validate and prioritize  Walk through the draft with process owners and staff. Confirm where the map reflects a common pattern and which exceptions need to be captured separately.
+## How we deliver
+Define the boundary  Agree where the workflow starts and ends and which teams, tools, and types of request are included.
+Build the map  Combine workshop input with a sample of work and whatever timestamps or records the team already collects.
+Review the findings  Validate the map with its owners and agree which issues need deeper measurement or a redesigned flow.
+## What this can look like
+A procurement team wants to know why purchase requests sit in review. We would trace common requests and exceptions, note where reviewers send work back, and identify the information required for each approval. The team could use the map to clarify intake and test a smaller approval change.
+## Common questions
+Do we need an existing process document?  Existing documents help, but we can start with examples of recent work and interviews with the people who handled it.
+Can the map guide a system implementation?  Yes. An agreed map can help you define system requirements, identify where an integration is needed, and plan what to test before rollout.
+Buttons  Explore process improvement
 Process Improvement
 /services/process-improvement  •  SEO title: Process Improvement Consulting | INGENrx
-Cut delays and rework where they start
-We help teams understand what creates repeat work, slow approvals, and avoidable exceptions. Then we design and test changes with the people who own the process.
-What we can help with
-Identify the causes  Review the current process and measure delays, errors, and workload where data is available.
-Simplify the workflow  Clarify ownership, improve handoffs, and remove steps that add effort without a clear purpose.
-Pilot and sustain the change  Try the new workflow, measure the results, and agree on how the team will monitor it.
-What you can track
-Track median turnaround time or rework.
-Buttons  Book a discovery call  •  Explore process mapping
+Reduce waiting, rework, and avoidable handoffs
+We help teams find what slows a workflow down, redesign the steps that create friction, and pilot a change alongside the people who do the work.
+## What you get
+A baseline and a short list of causes  Separate time spent working from time spent waiting. See which missing inputs, unclear decisions, or repeat steps explain the delay.
+A redesigned workflow  A practical way to handle routine work and exceptions, with clear handoffs, intake requirements, and owners.
+A pilot plan and a way to compare results  Agree which cases to include, what staff should do differently, and how to assess turnaround and quality together.
+## What we do
+Diagnose the bottleneck  Compare recent cases and talk with staff about the steps where work pauses or loops back. Check where the same information is entered or reviewed more than once.
+Simplify the workflow  Review whether each approval is needed and make the inputs and decisions clear. Identify where a template, queue, or system change would make the revised process easier to follow.
+Pilot and hand over  Try the revised flow with a defined team, record exceptions, and use the findings to decide what to change before expanding.
+## How we deliver
+Measure current performance  Choose comparable cases and confirm what data can be collected consistently.
+Test a focused change  Define who owns the pilot, what happens when a case needs an exception, and how staff can report issues.
+Review and prepare to expand  Compare performance and quality, record what needs further work, and give the process owner instructions and measures to keep using.
+## What this can look like
+A services team receives signed projects with incomplete handoff notes. We could standardize the information Delivery needs before kickoff, introduce a named owner for open questions, and compare time to kickoff and requests for clarification during the pilot.
+## Common questions
+Can you improve just one workflow?  Yes. Work with a clear start and end is a good candidate for an assessment and pilot, even when several teams contribute.
+Can the work include automation?  Yes, where it supports an agreed workflow. We first clarify the steps, exceptions, and ownership so the automation has a clear scope.
+Buttons  Explore process mapping  •  Explore program and project management
 Infrastructure Optimization
 /services/infrastructure-optimization  •  SEO title: IT Infrastructure Optimization | INGENrx
-Make your technology easier to run and support
-We help IT and business teams review the systems and infrastructure they rely on. Together, we identify changes that can reduce avoidable cost, improve reliability, or make support simpler.
-What we can help with
-Review the current setup  Inventory key applications, hosting, licenses, dependencies, and service issues.
-Prioritize opportunities  Assess underused resources, duplicated tools, and recurring failure points. Compare effort, risk, and expected benefit.
-Plan and track changes  Sequence upgrades, migrations, or consolidation with service owners. Define how to check performance after each change.
-What you can track
-Track comparable monthly run cost or repeat incidents.
-Buttons  Book a discovery call  •  Explore program and project management
+Reduce avoidable technology cost and support effort
+We help IT and business owners review the applications, hosting, licenses, and dependencies behind their services. The work can start with a cost issue, a recurring incident, or plans for an upgrade or migration.
+## What you get
+An inventory tied to business services  Identify the systems in scope, who owns them, which services depend on them, and where important cost or support data is missing.
+Prioritized options  Compare changes such as adjusting resources, consolidating tools, or upgrading a component using effort, risk, and expected service impact.
+A phased implementation plan  Agree on change windows, acceptance checks, responsibilities, and when to roll back. For delivery engagements, check service and cost measures after each agreed change.
+## What we do
+Review technology and spend  Examine resource usage, hosting and licensing costs, and overlapping tools. Check who relies on each system before changing its capacity, support level, or licensing.
+Investigate recurring service issues  Review incident patterns, service dependencies, and everyday support effort. Identify whether the issue comes from a shared system, a recurring workaround, or gaps in ownership.
+Plan upgrades and consolidations  Break larger changes into steps that service owners can review and approve. Agree how to verify changes and how to respond if a service becomes unstable.
+## How we deliver
+Establish the baseline  Gather cost and service data for the agreed scope and record which figures and dependencies need confirmation.
+Compare changes  Review options with business and IT owners. Agree on changes the team can test and where a longer transition is needed.
+Validate the impact  Check costs against comparable usage and review incidents or service metrics before approving the next phase.
+## What this can look like
+A company pays for tools with overlapping functions and handles the same support requests every month. We would review usage, contracts, dependencies, and incident records to recommend what to keep, what to consolidate, and which changes to test first.
+## Common questions
+Can you assess the current setup before we commit to changes?  Yes. We can review the inventory and baseline, rank options, and give you a plan to decide what to implement.
+How do we check that savings are real?  Agree how to compare usage and recurring costs, including licenses and ongoing support. Review cost alongside service performance so you can assess both after the change.
+Buttons  Explore program and project management
 AI Enablement and Adoption
 /services/ai-enablement-adoption  •  SEO title: AI Enablement and Agentic AI Consulting | INGENrx
-Put AI to work in a process you can measure
-Start with a task your team repeats or a decision that takes too much time. We help you test whether AI can improve the workflow and what it takes to use it day to day.
-What we can help with
-Use case selection  Prioritize opportunities by value, data readiness, effort, and risk. Define what a successful pilot must demonstrate.
-Agentic AI development and implementation  Build agents that can carry out approved steps across tools. Define what they can access, which actions require approval, and how exceptions reach a person.
-Adoption and rollout  Test with a small group, track quality and overrides, and train users before expanding. Assign owners for support and updates.
-What you can track
-Compare handling time per case, the share of outputs that pass review, and the share escalated to a person.
-Buttons  Book a discovery call  •  Explore process improvement
+Test where AI can improve work your team can measure
+We help teams choose suitable tasks, build and evaluate pilots, and introduce AI into existing workflows with clear permissions, human review, and a plan for support.
+## What you get
+A use case and evaluation plan  Agree which task to test, what data and tools it needs, and how you’ll compare quality and completion time with the current workflow.
+A working pilot with boundaries  A prototype or limited release that defines what it can read, what it can do, and which steps still require staff approval.
+A decision on rollout  Review the pilot evidence, error patterns, and staff feedback. Agree whether to expand, revise, or pause and who will own the next step.
+## What we do
+Use case and data readiness assessment  Consider tasks such as classifying incoming requests, searching approved materials, or preparing a draft for staff to review. Evaluate the quality and availability of the needed information.
+Assistant and agent development  Build approved workflows that retrieve information, suggest actions, or carry out specifically authorized steps across tools. Include a path for uncertain results and requests outside the agreed scope.
+Evaluation and adoption  Test routine requests, edge cases, and cases that need escalation. Train the people who will review outputs and document how to report problems and update the workflow.
+## How we deliver
+Baseline the current task  Record handling time, how often work is corrected, and which mistakes have the biggest operational impact.
+Pilot and review  Run the agreed test cases and involve the people doing the work. Record review effort, acceptance, corrections, and escalations.
+Decide when to expand  Review whether the pilot meets the agreed thresholds and confirm who manages changes to prompts, access, and support.
+## What this can look like
+An operations team spends time reading and routing incoming requests. A pilot could suggest a destination and flag missing information while staff approve each suggestion. The team could compare handling time, correction rates, and the number of ambiguous cases sent for human review.
+## Common questions
+Can you integrate with tools we already use?  We assess the integration options, required permissions, and approval points before scoping development.
+How do we decide if a pilot is ready?  Agree in advance which quality, escalation, and effort thresholds it needs to meet. Review the results on real examples before giving the workflow to a broader group.
+Buttons  Explore process improvement  •  Explore digital transformation
 ESG Reporting
-/services/esg-reporting  •  SEO title: ESG Reporting Support | INGENrx
-Build a repeatable ESG reporting process
-Bring environmental, social, and governance information together with clear definitions, data owners, and review steps. We help teams move from collecting information by email to running a documented reporting cycle.
-What we can help with
-Define reporting needs  Agree on reporting requirements, metrics, and scope with your internal owners.
-Set up data collection  Identify sources, assign ownership, and document how figures are calculated and reviewed.
-Prepare reporting workflows  Build templates, track gaps, and organize supporting records so reviewers can trace reported figures to their sources.
-What you can track
-Track the share of priority metrics with a confirmed owner and source or report preparation time.
-Buttons  Book a discovery call  •  Explore process mapping
+/services/esg-reporting  •  SEO title: ESG Reporting Process and Data Support | INGENrx
+Build a repeatable process for collecting and reviewing ESG data
+We help the teams responsible for environmental, social, and governance reporting agree on metric definitions, collect supporting evidence, and run a documented review cycle.
+## What you get
+A metric and owner register  Record each in-scope measure, reporting period, definition, calculation, owner, reviewer, and source.
+A collection and evidence workflow  Set up a consistent way to request submissions, identify missing information, track corrections, and retain evidence.
+A reporting calendar and handover  Give the teams involved a schedule with submission deadlines, review windows, open decisions, and responsibilities for the next cycle.
+## What we do
+Translate reporting needs into data requirements  Work with internal reporting owners to identify the information they need, where it lives, and how they will review it.
+Design collection and review  Create templates and checks for how teams submit data, identify estimates, and fix inconsistencies. Keep a record of who reviewed figures and where evidence is stored.
+Prepare the next reporting cycle  Document responsibilities, changes to metric definitions, and recurring gaps. Help teams agree how to make the next round easier to run.
+## How we deliver
+Confirm the reporting scope  Work from the requirements your reporting team provides and agree which entities, sources, and measures the project covers.
+Test representative metrics  Pilot the process with a small mix of data owners to identify gaps in definitions, evidence, or review responsibilities.
+Hand over the workflow  Give owners the final templates and calendar, with guidance for questions and corrections during the reporting cycle.
+## What this can look like
+A company collects figures from several offices by email and loses track of which numbers were approved. We could introduce a shared owner register, evidence references, a review checkpoint, and a log for figures resubmitted after initial review.
+## Common questions
+Can you work with our existing reporting tools?  Yes. We review where your data lives and how reviewers access it, then scope the process and tooling around what your team can maintain.
+What do we need before starting?  Bring the reporting requirements your team is working to, any existing metric definitions, and examples of the source data or submissions.
+Buttons  Explore process mapping  •  Explore program and project management
 Program and Project Management
 /services/program-project-management  •  SEO title: Program and Project Management Consulting | INGENrx
-Keep complex work moving across teams
-We help sponsors and project teams agree on priorities, see where decisions are needed, and prepare for rollout. Engage us for a defined project or a program with several workstreams.
-What we can help with
-Set up delivery  Define scope, milestones, owners, governance, and how progress will be reported.
-Manage execution  Track dependencies, risks, decisions, and budget against plan. Give sponsors a clear view of what needs attention.
-Prepare for rollout  Coordinate readiness checks, communication, training, and transition to the team responsible for ongoing support.
-What you can track
-Track milestones delivered on time or the share of teams ready at launch against agreed criteria.
-Buttons  Book a discovery call
+Give delivery teams a clear plan, decisions, and owners
+We help sponsors and delivery teams manage a defined project or a program with several workstreams, from initial scope through dependencies, rollout readiness, and ownership after launch.
+## What you get
+An integrated delivery plan  See agreed milestones, scope, workstream owners, dependencies, and the decisions that could affect sequencing.
+A delivery review and escalation routine  Get a consistent view of progress, risks, changes, open decisions, and the actions sponsors need to take.
+A readiness and handover plan  Connect acceptance checks, training, communication, and support ownership so teams can see what still needs to happen before launch.
+## What we do
+Set up delivery  Define outcomes, roles, decision authority, how scope changes are considered, and a reporting rhythm that fits the work.
+Coordinate execution  Track milestones and dependencies, follow up on decisions, and make the impacts of schedule, budget, or scope changes visible.
+Prepare for rollout and transition  Coordinate launch criteria and readiness reviews with the teams doing the work. Confirm who handles support and unresolved items after go-live.
+## How we deliver
+Align sponsors and teams  Confirm responsibilities and what success means before turning the scope into a delivery plan.
+Run a decision cadence  Review progress against milestones and use an action and decision log to raise issues with the people who can resolve them.
+Track readiness and close out  Check launch criteria with the responsible teams and hand over outstanding work, documentation, and support contacts.
+## What this can look like
+A customer portal launch depends on engineering, data migration, training, and customer communications. We can maintain one milestone and dependency plan and run readiness reviews so the sponsor sees which decisions and blockers need attention before release.
+## Common questions
+Can you join a project already in progress?  Yes. We can review the current plan, risks, and open decisions, then agree which workstreams or coordination responsibilities to take on.
+Can you work with our own project tools?  Yes. We can use your established tools and reporting cadence wherever they support the decisions and visibility the project needs.
+Buttons  Explore digital transformation  •  Explore process improvement
 Industries
 /industries  •  SEO title: Industries We Serve | INGENrx
 Transformation shaped around how your industry works
@@ -199,6 +334,10 @@ Improve workflows with quality and compliance in view
 We help life sciences teams clarify how work moves between business, quality, compliance, and IT. Bring us in to map a workflow, plan a digital change, or coordinate a rollout across teams.
 Where to start  Document the steps and approvals in a quality or operations workflow. Identify delays, unclear ownership, and where evidence needs to be retained.
 What to measure  Review turnaround or readiness milestones met.
+## A starting point for quality and operations teams
+For a change request workflow, trace the steps between the business owner, quality reviewers, and IT. Record the required approvals, where supporting evidence is kept, and who follows up if a request is incomplete. Use the findings to agree on a pilot with the relevant internal owners.
+## Plan the handover
+Document who can change the workflow, how exceptions are recorded, and where staff will find the current instructions. Use the rollout plan to coordinate training, required reviews, and the move to ongoing support.
 Buttons  Explore process mapping  •  Book a discovery call
 Legal
 /industries/legal  •  SEO title: Legal Process and Digital Transformation | INGENrx
@@ -206,6 +345,10 @@ Make client intake and matter handoffs easier to manage
 We help legal teams improve how requests are captured, assigned, and tracked. We work with your team to account for confidentiality and permissions when changes involve client information.
 Where to start  Map intake through assignment. Find gaps in the information collected and places where staff follow up manually.
 What to measure  Intake-to-assignment time or the share of intake submissions that arrive complete.
+## Give intake staff the information they need
+Review which contact, deadline, and matter details staff collect before assignment. A revised intake form and queue can help staff see what is missing and who should respond. Work with the legal team to define which details can be visible at each stage.
+## Test the exceptions
+Include urgent submissions, incomplete requests, and matters that must be redirected. Track the time to assignment and how often staff need to request information again.
 Buttons  Explore process improvement  •  Book a discovery call
 Consumer Goods and Retail
 /industries/consumer-goods-retail  •  SEO title: Consumer Goods and Retail Consulting | INGENrx
@@ -213,6 +356,10 @@ Connect the shopping experience with the work behind it
 We help retail and consumer goods teams improve storefronts, shopper journeys, and order handoffs. Start with the issues customers see, then trace them back to the systems or processes that cause them.
 Where to start  Review product discovery, checkout, and fulfillment handoffs for delays or avoidable errors.
 What to measure  Checkout completion or order exceptions per 100 orders.
+## Trace the order past checkout
+Take a sample of orders and follow them through payment, inventory, fulfillment, and customer updates. Include cancellations or returns so you can see which tasks staff handle by hand and where shoppers lose visibility.
+## Improve one part of the journey
+If shoppers leave at checkout, review shipping costs and payment failures by device. If orders repeatedly need manual correction, start with the inventory or fulfillment handoff. Measure the chosen problem before and after the change.
 Buttons  Explore eCommerce  •  Book a discovery call
 Government
 /industries/government  •  SEO title: Government Digital and Process Consulting | INGENrx
@@ -220,6 +367,10 @@ Make public services easier to use and deliver
 We help government teams map service journeys, improve internal workflows, and coordinate change. We plan around the accessibility, approval, and reporting requirements your team identifies.
 Where to start  Follow one high-volume request from submission to resolution. Identify steps where residents or staff have to wait, repeat work, or ask for updates.
 What to measure  Request turnaround or the share of requests submitted with all required information.
+## Test a service from the resident’s perspective
+Follow a common request across the service website, phone support, and back-office queue. Review whether residents can tell what they need to submit, whether they can use the service with assistive technology, and how they can check progress.
+## Review the process with staff
+Check which information staff need to make a decision and how they handle exceptions. Agree on accessibility testing, ownership, and operational reporting with the teams responsible before rollout.
 Buttons  Explore process mapping  •  Book a discovery call
 Professional Services
 /industries/professional-services  •  SEO title: Professional Services Transformation Consulting | INGENrx
@@ -227,6 +378,10 @@ Give teams a clearer way to deliver client work
 We help professional services firms improve how work is sold, handed over, staffed, and delivered. Clear milestones and ownership make it easier to see where work needs attention.
 Where to start  Map the handoff from signed agreement to kickoff. Identify information that goes missing and decisions that delay delivery.
 What to measure  Days from signed agreement to kickoff or the share of projects delivered on time.
+## Give delivery teams a usable handoff
+Start with a signed agreement and trace what the team needs before kickoff. Typical inputs include scope, key contacts, deadlines, and outstanding decisions. Define an owner and a common format so the team can spot gaps early.
+## Protect delivery time
+Record where work waits for an approval or an available specialist. Pilot changes with one team and compare time to kickoff alongside requests for clarification and delays in staffing.
 Buttons  Explore process improvement  •  Book a discovery call
 Information Technology
 /industries/information-technology  •  SEO title: IT Transformation and Delivery Consulting | INGENrx
@@ -234,6 +389,10 @@ Improve how technology gets built and supported
 We help IT organizations coordinate product delivery, improve infrastructure, and clarify how work moves from intake to release and ongoing support.
 Where to start  Review a release workflow or a recurring support issue. Trace dependencies, ownership, and delays across product, engineering, and operations.
 What to measure  Days from approval to release or recurring incidents per month.
+## Connect demand, delivery, and support
+Review how requests enter the backlog, who prioritizes them, and what the team needs to move a change into production. For a recurring incident, trace the affected service and the handoffs between operations, engineering, and any vendors.
+## Choose a manageable first change
+Agree on one release or service workflow to pilot. Track lead time and recurring incidents, and review whether ownership is clear when a release needs support after launch.
 Buttons  Explore infrastructure optimization  •  Book a discovery call
 Support by Business Function
 /industries/business-functions  •  SEO title: Transformation Support by Business Function | INGENrx
@@ -245,66 +404,65 @@ Procurement  Simplify purchase requests, approvals, and supplier onboarding.
 Compliance  Clarify review steps, responsibilities, and where supporting records are kept.
 IT  Prioritize infrastructure and product changes. Track dependencies, service quality, and delivery risks.
 Operations  Reduce delays, repeated work, and exceptions in day-to-day workflows.
+## Start with work that crosses teams
+If onboarding, purchasing, or an internal request passes through several functions, look at a sample of completed cases together. Identify where information is duplicated and who owns each handoff. Use that view to choose a change one team can test and measure.
 Buttons  Explore services  •  Book a discovery call
 Our Projects
 /project-examples  •  SEO title: Our Projects | INGENrx
-What a project can look like
-These illustrative examples show how we would approach three common challenges and how we would measure progress.
-Make online checkout easier  Pinpoint where customers abandon checkout and test changes to the purchase journey.
-Speed up customer onboarding  Trace approvals and handoffs, then test a simpler workflow.
-Test AI for request intake  Pilot an AI agent that prepares incoming requests for staff review.
-Buttons  Book a discovery call
-Make Online Checkout Easier
+Our projects
+Explore what project teams built, which problems they addressed, and what changed after delivery.
+Online Checkout Optimization
 /project-examples/online-checkout
-Illustrative digital transformation project
+An eCommerce project focused on where shoppers dropped out of checkout and what made orders harder to complete.
 The Challenge
-An online retailer sees shoppers add products to their carts but leave before completing a purchase. Its team needs to know whether delivery costs, form fields, or payment issues are getting in the way.
-The Objective
-Review the checkout funnel by device and observe shoppers as they complete an order. Use those findings to prioritize changes such as showing shipping costs earlier or simplifying form fields. Test the revised journey before rollout.
-How to Measure the Result
-Compare completed orders as a share of checkout starts before and after the change. Review mobile and desktop results separately, and check whether payment errors or support requests increase.
+Shoppers at an online retailer added products to their carts and then left before completing an order. The retailer wanted to understand where people dropped out and whether shipping costs, form fields, or payment issues were getting in the way.
+Project Scope
+The work covered checkout by device and key purchase scenarios, including guest orders, shipping estimates, and failed payments. The goal was to identify changes that could make checkout easier to complete and define how to test them.
+## Measures of progress
+Checkout completion rate compares completed orders with checkout starts. Reviewing mobile and desktop separately helps surface device-specific issues. Payment errors and checkout-related support requests provide context for any change in completion rates.
 Buttons  Explore eCommerce  •  Book a discovery call
-Speed Up Customer Onboarding
+Customer Onboarding Improvements
 /project-examples/customer-onboarding
-Illustrative process improvement project
+A process improvement project focused on the handoff from a signed agreement to client kickoff.
 The Challenge
-A professional services firm spends too much time getting new clients from a signed agreement to kickoff. Delivery teams often need to ask Sales for details they expected to receive at handoff.
-The Objective
-Map the work from agreement to kickoff and identify where requests wait or return for clarification. Define the information required at handoff, assign an owner to each step, and pilot the revised workflow with one team.
-How to Measure the Result
-Compare median time from agreement to kickoff across similar engagements. Track the share of handoffs returned for missing information and use the pilot feedback to decide what to change before expanding.
+At a professional services firm, the delivery team often had to go back to Sales for information after an agreement was signed. The extra follow-up slowed the transition from agreement to kickoff.
+Project Scope
+The work focused on mapping the handoff, clarifying who owns each step, and defining what Delivery needs to begin. Key inputs included scope, client contacts, an internal owner, and open decisions.
+## Measures of progress
+Median time from signed agreement to kickoff shows how long comparable engagements take to get started. The share of handoffs returned for missing information helps identify where the process still needs work.
 Buttons  Explore process improvement  •  Book a discovery call
-Test AI for Request Intake
+AI Pilot for Request Intake
 /project-examples/ai-request-intake
-Illustrative AI enablement project
+An AI enablement project focused on classifying incoming requests while keeping staff in control of routing decisions.
 The Challenge
-An operations team spends part of each day reading incoming requests, checking for missing information, and routing them to the right queue.
-The Objective
-Pilot an AI agent that reads approved inputs, flags missing information, and suggests a destination. Staff review each suggestion during the pilot. Requests outside the agreed scope go to a person.
-How to Measure the Result
-Compare handling time per request with the current workflow. Track how often staff accept, correct, or escalate a recommendation. Use those results to decide which steps are ready for broader use.
+An operations team spent part of each day reading requests, checking for missing information, and routing them to the right queue. The team wanted to see whether AI could reduce that initial review effort.
+Project Scope
+The pilot focused on reading approved inputs, flagging missing information, and suggesting a destination for staff to review. The scope included routine requests, ambiguous cases, and incomplete submissions, with a human review path for requests outside the agreed scope.
+## Measures of progress
+Handling time per request includes the time staff spend reviewing and correcting suggestions. Tracking acceptances, corrections, and escalations shows where the workflow can handle requests reliably and where it still needs review.
 Buttons  Explore AI enablement and adoption  •  Book a discovery call
 Insights
 /insights  •  SEO title: Digital and Process Transformation Insights | INGENrx
 Practical guidance for your next change
 Explore how to assess a workflow, set priorities for a digital release, or decide whether an AI pilot is ready to expand.
-Where does your process slow down
-Follow a recent request from start to finish. Record when each team received it, when work began, and when it moved on. Look for steps where requests wait or come back incomplete. Test one change at the largest bottleneck and check whether turnaround improves.
-What belongs in your first digital release
-List the tasks customers need to complete. Choose the ones that matter most to the launch and test them with representative users. Track completion and friction after release to guide the next set of improvements.
-Is your AI pilot ready to expand
-Compare time saved with the effort needed to review and correct outputs. Check which cases go to a person and whether staff know what to do when the tool makes an error. Expand when the pilot meets the quality and oversight criteria you agreed at the start.
+## Where does your process slow down?
+Pick one workflow with a clear start and finish, such as receiving a purchase request and issuing an order. Compare a small sample of routine and delayed cases. For each, write down when it arrived, who worked on it, when they finished, and what held up the next step.
+Separate time spent working from time spent waiting. If requests sit because key details are missing, test a clearer intake form before adding automation. If they wait for approval, check that each decision has an owner and that people can tell what needs their attention.
+Measure turnaround time alongside repeat submissions or errors. Record which cases were sampled and what changed so the team can repeat the comparison after the pilot.
+## What belongs in your first digital release?
+Choose a task your intended user already needs to complete, such as reserving a session or submitting an application. Identify what must happen for the task to finish, including what the user sees after submitting and what the staff member sees on the other end.
+Prototype the whole journey and test it with people who do the task. Include a realistic error, such as a failed payment or a missing document. Use the findings to agree on launch scope, the integrations the release needs, and which features can wait.
+Define the events to record after launch, such as a task starting, completing, or failing. Review these alongside support requests to decide where to spend the next round of work.
+## Is your AI pilot ready to expand?
+Start with a baseline for the same type of work without AI. Track handling time and define which mistakes require a correction or a person to take over. Build a test set with routine requests, ambiguous examples, and the difficult cases that carry the most consequences.
+During the pilot, account for the time staff spend checking and correcting suggestions. Review error rates by type and make sure every escalation reaches a person who knows what to do. An average score can hide problems in a small but important segment.
+Before rollout, name the person responsible for monitoring performance and updating the evaluation. Agree when to pause the workflow, and expand in stages so the team can review how it performs with people beyond the original pilot group.
 Buttons  Explore services  •  Book a discovery call
 Contact and Shared Copy
 /contact  •  SEO title: Book a Discovery Call | INGENrx
 Tell us what you want to improve
 Bring a specific project or a problem you’re still defining. On the discovery call, we’ll discuss your goals, what’s getting in the way, and whether INGENrx can help.
-Buttons  Book a discovery call
-Send us a message
-Form labels: Name • Work email • Organization • What would you like help with?
-Button: Send message
-Success message: Thanks for reaching out. We’ve received your message.
-Error message: Your message couldn’t be sent. Please try again.
+Email  sahild@ingenrx.com
 Shared footer
 INGENrx helps organizations improve processes, build digital products, and adopt AI. Founded in 2019. Present in the United States, Canada, and India.
 Services • Industries • Our Projects • Insights • About • Contact

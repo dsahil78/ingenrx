@@ -1,0 +1,128 @@
+[
+  {
+    "slug": "visa-application-tracking",
+    "name": "Visa application tracking",
+    "category": "Visa services · Workflow automation",
+    "summary": "We built a shared visa application tracker so processing and support teams could see the same status from submission to decision.",
+    "highlight": "More than 90%",
+    "highlight_note": "fewer support inquiries, as reported by the client",
+    "challenge": "Application information was spread across the teams that processed cases and the teams that answered customer questions. When someone asked for an update, support staff had to locate the latest status.",
+    "delivery": "We designed and built a shared application tracker that brought status, recent activity, and received documents into one record. Processing staff could follow each case through review and decision, and support staff could use the same information when answering customers.",
+    "deliverables": [
+      "A shared application record with the current status and recent activity",
+      "A view of the steps in review and the documents received",
+      "Status updates visible to both processing and client-facing teams"
+    ],
+    "outcome": "The client reported more than 90% fewer support inquiries after introducing the shared tracker. Support staff could look up the latest status in the same record the processing team used.",
+    "related_service": "/services/process-improvement",
+    "project_takeaway": "Start by mapping the status questions customers ask most often and the information staff need to answer them. Those examples can help define what a shared tracker needs to show.",
+    "workflow": [
+      [
+        "Submission",
+        "The application record gives staff a shared starting point."
+      ],
+      [
+        "Document review",
+        "Staff can see which documents have arrived and what stage the application has reached."
+      ],
+      [
+        "Decision",
+        "Processing and support staff can refer to the same current status when handling a case or answering a question."
+      ]
+    ],
+    "measures": [
+      [
+        "Status inquiries per 100 applications",
+        "Compare periods with similar application volumes to see whether customers are contacting support less often."
+      ],
+      [
+        "Time to answer a status inquiry",
+        "Measure how long it takes staff to locate and relay an update."
+      ]
+    ]
+  },
+  {
+    "slug": "shopify-storefront",
+    "name": "Shopify storefront for a beauty brand",
+    "category": "Beauty and personal care · eCommerce",
+    "summary": "We built a Shopify storefront that gives shoppers a clear path to purchase and staff one place to manage online orders.",
+    "highlight": "2,500+",
+    "highlight_note": "monthly orders, with 3.1 items per order on average",
+    "challenge": "A growing clean beauty brand needed an online store that could handle a rising volume of orders and give staff the tools to run day-to-day sales.",
+    "delivery": "We designed and built a Shopify storefront for the brand’s catalog and day-to-day sales. Shoppers could browse the product range, learn about individual products, and place an order. The team could manage the store and orders from Shopify.",
+    "deliverables": [
+      "A browsable product catalog with dedicated product pages",
+      "A storefront where customers can select products and place orders",
+      "An administrative view in Shopify for managing the store and orders"
+    ],
+    "outcome": "At the time of reporting, the storefront processed more than 2,500 orders per month, with an average of 3.1 items per order.",
+    "related_service": "/services/digital-transformation/ecommerce",
+    "project_takeaway": "Scope the storefront around a complete order, including product selection, payment, fulfillment, and what staff do when an order needs to change.",
+    "workflow": [
+      [
+        "Browse the catalog",
+        "Customers move from the product range to dedicated pages for individual products."
+      ],
+      [
+        "Place an order",
+        "Shoppers select products and check out through the storefront."
+      ],
+      [
+        "Manage the order",
+        "Staff work from Shopify to manage online orders and maintain the storefront."
+      ]
+    ],
+    "measures": [
+      [
+        "Checkout completion rate",
+        "Divide completed purchases by checkout starts. Review mobile and desktop separately to see where customers drop off."
+      ],
+      [
+        "Items per order",
+        "Track the average number of units in each completed order to see how shoppers build their baskets."
+      ]
+    ]
+  },
+  {
+    "slug": "sports-club-booking",
+    "name": "Sports club operations and member booking",
+    "category": "Sports and fitness · Web and mobile apps",
+    "summary": "We built a club management dashboard for staff and a mobile app that lets members find and book sessions.",
+    "highlight": "Self-service",
+    "highlight_note": "session booking for club members",
+    "challenge": "A new multi-sport club needed to manage classes, training spaces, memberships, and check-ins. Staff needed a way to run the schedule and members needed to know which sessions had space.",
+    "delivery": "We designed and built two connected tools. The staff dashboard brings schedules, memberships, check-ins, and reporting together. The member app shows the timetable and availability, so members can reserve a spot against the same schedule staff manage.",
+    "deliverables": [
+      "A staff dashboard for schedules, check-ins, member records, and reports",
+      "A member app for browsing the timetable and checking availability",
+      "Session reservations tied to the schedule staff manage"
+    ],
+    "outcome": "Staff can manage scheduling, memberships, and bookings in one system. Members can see availability and reserve sessions directly in the app.",
+    "related_service": "/services/digital-transformation/mobile-app-development",
+    "project_takeaway": "Define what staff need to manage the schedule and what members need to make a booking. Test how the two views handle a full session or a schedule change.",
+    "workflow": [
+      [
+        "Manage the timetable",
+        "Staff use the dashboard to organize the sessions members can book."
+      ],
+      [
+        "Find and reserve a session",
+        "Members browse the schedule, check availability, and make a reservation in the app."
+      ],
+      [
+        "Manage club operations",
+        "Staff use the dashboard to manage member records, check-ins, and reporting."
+      ]
+    ],
+    "measures": [
+      [
+        "Self-service booking share",
+        "Track the percentage of bookings completed by members in the app."
+      ],
+      [
+        "Session utilization",
+        "Compare reserved places with available places by session and time of day."
+      ]
+    ]
+  }
+]
