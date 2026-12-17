@@ -355,6 +355,7 @@ def contact(p):
                 <button class="button" type="submit">Send inquiry</button>
             </fieldset>
             <p id="inquiry-status" class="inquiry-status" role="status"></p>
+            <a class="text-link" id="inquiry-email-fallback" hidden>Open in email app</a>
         </form>
     </div></section>'''
 def document(title, main, path, metadata=''):

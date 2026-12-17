@@ -213,12 +213,14 @@ if (form) {
   const fields = form.querySelector('fieldset');
   const button = form.querySelector('button[type="submit"]');
   const status = document.querySelector('#inquiry-status');
+  const emailFallback = document.querySelector('#inquiry-email-fallback');
   const fallback = 'We couldn’t send your inquiry. Please try again or email us directly.';
   let submissionId;
 
   form.addEventListener('input', () => {
     submissionId = undefined;
     status.textContent = '';
+    emailFallback.hidden = true;
   });
   form.addEventListener('submit', async event => {
     event.preventDefault();
@@ -226,6 +228,10 @@ if (form) {
 
     submissionId ??= crypto.randomUUID();
     const data = Object.fromEntries(new FormData(form));
+    const subject = encodeURIComponent('Discovery inquiry from ' + data.organization);
+    const body = encodeURIComponent(`Name: ${data.name}\nEmail: ${data.email}\nOrganization: ${data.organization}\n\n${data.message}`);
+    emailFallback.href = `${document.querySelector('#contact-email').getAttribute('href')}?subject=${subject}&body=${body}`;
+    emailFallback.hidden = true;
     fields.disabled = true;
     button.textContent = 'Sending…';
     status.textContent = 'Sending your inquiry…';
@@ -236,12 +242,13 @@ if (form) {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...data, submissionId }),
-        signal: AbortSignal.timeout(12000),
+        signal: AbortSignal.timeout(16000),
       });
       const payload = await result.json();
       if (!result.ok) {
         status.textContent = payload.message || fallback;
         status.classList.add('is-error');
+        emailFallback.hidden = result.status < 500 && result.status !== 429;
         return;
       }
       form.reset();
@@ -250,13 +257,11 @@ if (form) {
     } catch {
       status.textContent = fallback;
       status.classList.add('is-error');
+      emailFallback.hidden = false;
     } finally {
       fields.disabled = false;
       button.textContent = 'Send inquiry';
     }
   });
-  fetch(form.action, { signal: AbortSignal.timeout(4000) })
-    .then(result => result.ok ? result.json() : null)
-    .then(status => { if (status?.available) form.hidden = false; })
-    .catch(() => { /* The direct email link remains available. */ });
+  form.hidden = false;
 }

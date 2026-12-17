@@ -18,7 +18,8 @@ with sync_playwright() as p:
             # Reproduce the user's screenshot: a small remnant of hero at the top.
             page.evaluate('(y) => window.scrollTo({top:y,behavior:"instant"})', hero_bottom-15)
             page.wait_for_function("getComputedStyle(document.querySelector('.nav-wrap'), '::before').opacity === '1'", timeout=500)
-            assert page.locator('.nav-about').evaluate('el => getComputedStyle(el).color') == 'rgb(17, 21, 42)'
+            assert page.locator('.nav-about').evaluate('el => getComputedStyle(el).color') == 'rgb(255, 255, 255)'
+            assert page.locator('.nav-wrap').evaluate("el => getComputedStyle(el, '::before').backgroundColor") == 'rgba(16, 21, 53, 0.94)'
             if width == 1440 and route != '/':
                 page.screenshot(path='/tmp/ingenrx-header-boundary.png')
             # Small reversals near the entry boundary should not flicker back to white links.
@@ -103,7 +104,7 @@ with sync_playwright() as p:
         if len(submissions) == 1:
             route.fulfill(status=502, json={'message': 'Please try again or email us directly.'})
         else:
-            route.fulfill(status=200, json={'message': 'Thanks. Your inquiry has been sent.'})
+            route.fulfill(status=200, json={'message': 'Thanks. We’ve received your inquiry.'})
     page.route('**/api/inquiry/', inquiry_response)
     page.goto('http://localhost:4173/contact/')
     page.get_by_label('Name', exact=True).fill('Test visitor')
@@ -115,13 +116,17 @@ with sync_playwright() as p:
     button.click()
     status.get_by_text('Please try again or email us directly.').wait_for()
     assert page.get_by_label('Organization').input_value() == 'Example company'
+    fallback = page.get_by_role('link', name='Open in email app')
+    assert fallback.is_visible()
+    assert fallback.get_attribute('href').startswith('mailto:contact@ingenrx.com?')
     button.click()
-    status.get_by_text('Thanks. Your inquiry has been sent.').wait_for()
-    assert page.locator('#contact-email').get_attribute('href') == 'mailto:sahild@ingenrx.com'
+    status.get_by_text('Thanks. We’ve received your inquiry.').wait_for()
+    assert page.locator('#contact-email').get_attribute('href') == 'mailto:contact@ingenrx.com'
     assert submissions[0] == submissions[1]
     assert submissions[1]['organization'] == 'Example company'
     assert submissions[1]['email'] == 'test@example.com'
     assert page.get_by_label('Organization').input_value() == ''
+    assert fallback.is_hidden()
     page.unroute('**/api/inquiry/', inquiry_response)
     print('Mobile navigation, inquiry submission, retry, and field reset passed.')
     pages = list(Path('dist').rglob('index.html'))

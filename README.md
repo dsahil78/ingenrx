@@ -21,9 +21,19 @@ Run `npm run build` after editing source files. This generates all pages, copies
 
 ## Contact configuration
 
-The contact form posts to the Vercel function at `api/inquiry.mjs`. It sends an email to `sahild@ingenrx.com` through Resend and sets the visitor’s email as the reply-to address. The site does not maintain an inquiry database. The contact page also offers a direct email link.
+The contact form posts to the Vercel function at `api/inquiry.mjs`. A Google Apps Script records each submission in a private spreadsheet before sending an email notification to `contact@ingenrx.com`. The notification uses the visitor's email as the reply-to address. The `Inquiries` tab shows a timestamp, contact details, message, and email status for each submission.
 
-Verify `ingenrx.com` in Resend, then set `RESEND_API_KEY` as a server-side environment variable in the Vercel project. The default sender is `INGENrx Website <inquiries@ingenrx.com>`. If you verify a separate sending subdomain, set `INQUIRY_FROM_EMAIL` to an address on that domain. Use `npx vercel dev` for local testing with the function. `npm run dev` serves the static frontend for preview.
+### Connect the private Google Sheet
+
+1. Create a private Google Sheet from the Google account that should own the inquiries and send notifications.
+2. Open Extensions → Apps Script. Copy `integrations/google-sheets.gs` into the editor, save, and run the `setup` function. Authorize access to the spreadsheet and MailApp. This creates the headers and records the spreadsheet ID.
+3. Generate a random shared secret using `openssl rand -hex 32`. In Apps Script Project Settings, add the script property `INQUIRY_SHARED_SECRET` with that value.
+4. Deploy the script as a web app, choosing to execute as the owner and allow access to anyone. The spreadsheet itself stays private. The script validates the shared secret before writing any data. Copy the deployment URL ending in `/exec`.
+5. In the Vercel project, set `INQUIRY_SHEET_URL` to the deployment URL and `INQUIRY_SHARED_SECRET` to the same secret. Keep these server-side environment variables private. Redeploy the website.
+
+The contact form offers a prefilled email draft when online submission is unavailable. Once connected, a submission is confirmed after its row is saved. Email delivery is recorded separately, so an email failure still leaves the inquiry in the sheet. Use `npx vercel dev` for local testing with the function. `npm run dev` serves the static frontend for preview.
+
+Setup references: [Google Apps Script web apps](https://developers.google.com/apps-script/guides/web), [script properties](https://developers.google.com/apps-script/guides/properties), and [Vercel environment variables](https://vercel.com/docs/environment-variables).
 
 Set `bookingUrl` in `assets/config.js` to connect discovery-call buttons to an HTTPS scheduling page. With an empty setting, those buttons link to the contact page.
 
@@ -46,11 +56,11 @@ Photographs are illustrative and served locally as WebP under the [Pexels licens
 | hero-ai | [Pexels photo 7653571](https://www.pexels.com/photo/7653571/) |
 | stock-team | [Pexels photo 3184338](https://www.pexels.com/photo/3184338/) |
 | stock-industries | [Pexels photo 7511751](https://www.pexels.com/photo/7511751/) |
-| web-development | [Pexels photo 6483627](https://www.pexels.com/photo/6483627/) |
-| mobile-app-development | [Pexels photo 17775035](https://www.pexels.com/photo/17775035/) |
-| product-management-development | [Pexels photo 7710218](https://www.pexels.com/photo/7710218/) |
-| digital-marketing-seo | [Pexels photo 7109316](https://www.pexels.com/photo/7109316/) |
-| ecommerce | [Pexels photo 7857532](https://www.pexels.com/photo/7857532/) |
+| web-development | [Pexels photo 15555858](https://www.pexels.com/photo/a-desk-with-a-laptop-and-monitor-displaying-websites-15555858/) |
+| mobile-app-development | [Pexels photo 3912958](https://www.pexels.com/photo/engineer-developing-app-3912958/) |
+| product-management-development | [Pexels photo 6804091](https://www.pexels.com/photo/project-manager-planning-tasks-6804091/) |
+| digital-marketing-seo | [Pexels photo 12969403](https://www.pexels.com/photo/close-up-shot-of-a-laptop-computer-12969403/) |
+| ecommerce | [Pexels photo 7667442](https://www.pexels.com/photo/person-doing-online-shopping-7667442/) |
 | process-mapping | [Pexels photo 15543046](https://www.pexels.com/photo/15543046/) |
 | process-improvement | [Pexels photo 8485866](https://www.pexels.com/photo/8485866/) |
 | infrastructure-optimization | [Pexels photo 5480781](https://www.pexels.com/photo/5480781/) |
@@ -100,7 +110,7 @@ Authenticate and select your Vercel account/project when prompted. This creates 
 npx vercel --prod
 ```
 
-The static pages build without credentials. Set `RESEND_API_KEY` in Vercel before enabling form delivery. The optional booking URL in `assets/config.js` is public browser configuration.
+The static pages build without credentials. Set `INQUIRY_SHEET_URL` and `INQUIRY_SHARED_SECRET` in Vercel to enable form submission. The optional booking URL in `assets/config.js` is public browser configuration.
 
 `.vercelignore` excludes generated output, local tooling, and `.openai` metadata from CLI source uploads. Vercel rebuilds the site from source and serves only `dist/`. Existing `.openai/hosting.json` is retained for the earlier private Sites deployment and is not needed by Vercel.
 

@@ -1,4 +1,3 @@
-const recipient = 'sahild@ingenrx.com';
 const fieldLimits = { name: 120, email: 254, organization: 160, message: 4000 };
 const emailPattern = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/;
 const submissionPattern = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i;
@@ -10,8 +9,11 @@ function response(status, message, headers = {}) {
 
 export default {
   async fetch(request) {
+    const sheetUrl = process.env.INQUIRY_SHEET_URL;
+    const secret = process.env.INQUIRY_SHARED_SECRET;
+    const configured = Boolean(sheetUrl && secret);
     if (request.method === 'GET') {
-      return Response.json({ available: Boolean(process.env.RESEND_API_KEY) }, {
+      return Response.json({ available: configured }, {
         headers: { 'Cache-Control': 'no-store' },
       });
     }
@@ -41,7 +43,7 @@ export default {
     if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
       return response(400, 'Please check your inquiry and try again.');
     }
-    if (payload.website) return response(200, 'Thanks. Your inquiry has been sent.');
+    if (payload.website) return response(200, 'Thanks. We’ve received your inquiry.');
 
     const fields = {};
     for (const [name, limit] of Object.entries(fieldLimits)) {
@@ -49,35 +51,29 @@ export default {
       if (!value || value.length > limit) return response(400, 'Please check all fields and try again.');
       fields[name] = value;
     }
-    if (!emailPattern.test(fields.email) || !submissionPattern.test(payload.submissionId)) {
+    if (!emailPattern.test(fields.email) || typeof payload.submissionId !== 'string' || !submissionPattern.test(payload.submissionId)) {
       return response(400, 'Please enter a valid email address and try again.');
     }
 
-    const apiKey = process.env.RESEND_API_KEY;
-    const from = process.env.INQUIRY_FROM_EMAIL || 'INGENrx Website <inquiries@ingenrx.com>';
-    if (!apiKey) return response(503, 'Online submission is temporarily unavailable. Please email us directly.');
+    if (!configured) return response(503, 'Online submission is temporarily unavailable. Please email us directly.');
 
     try {
-      const delivery = await fetch('https://api.resend.com/emails', {
+      const delivery = await fetch(sheetUrl, {
         method: 'POST',
-        headers: {
-          Authorization: `Bearer ${apiKey}`,
-          'Content-Type': 'application/json',
-          'Idempotency-Key': `website-inquiry/${payload.submissionId}`,
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          from,
-          to: [recipient],
-          reply_to: fields.email,
-          subject: 'New inquiry from the INGENrx website',
-          text: `Name: ${fields.name}\nEmail: ${fields.email}\nOrganization: ${fields.organization}\n\n${fields.message}`,
+          ...fields,
+          submissionId: payload.submissionId,
+          secret,
         }),
-        signal: AbortSignal.timeout(8000),
+        signal: AbortSignal.timeout(12000),
       });
-      if (delivery.ok) return response(200, 'Thanks. Your inquiry has been sent.');
-      console.error('Inquiry email was not accepted by the provider.', delivery.status);
+      if (delivery.ok && (await delivery.json()).saved === true) {
+        return response(200, 'Thanks. We’ve received your inquiry.');
+      }
+      console.error('Inquiry could not be saved.', delivery.status);
     } catch {
-      console.error('Inquiry email provider could not be reached.');
+      console.error('Inquiry storage could not be reached.');
     }
 
     return response(502, 'We couldn’t send your inquiry. Please try again or email us directly.');
