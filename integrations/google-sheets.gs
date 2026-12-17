@@ -7,6 +7,11 @@ const contextColumns = {
   utmMedium: 'UTM medium', utmCampaign: 'UTM campaign',
 };
 const headers = [...originalHeaders, ...Object.values(contextColumns)];
+const sessionSheetName = 'Website sessions';
+const sessionHeaders = [
+  'Session ID', 'First seen', 'Last seen', 'Visible seconds (estimated)', 'Page views', 'Page journey',
+  'Landing page', 'Last page viewed', ...Object.values(contextColumns), 'Update version',
+];
 
 // Run from the Apps Script editor attached to the private spreadsheet.
 function setup() {
@@ -27,6 +32,19 @@ function setup() {
   sheet.setColumnWidths(1, headers.length, 160);
   sheet.setColumnWidth(6, 440);
   sheet.getRange('F:F').setWrap(true);
+  const sessions = book.getSheetByName(sessionSheetName) || book.insertSheet(sessionSheetName);
+  const missingSessionColumns = sessionHeaders.length - sessions.getMaxColumns();
+  if (missingSessionColumns > 0) sessions.insertColumnsAfter(sessions.getMaxColumns(), missingSessionColumns);
+  const sessionHeader = sessions.getRange(1, 1, 1, sessionHeaders.length);
+  if (sessions.getLastRow() && sessionHeader.getValues()[0].join('|') !== sessionHeaders.join('|')) {
+    throw new Error('The Website sessions tab uses different column headings. Preserve the existing columns before running setup.');
+  }
+  sessionHeader.setValues([sessionHeaders]).setFontWeight('bold');
+  sessions.setFrozenRows(1);
+  sessions.setColumnWidths(1, sessionHeaders.length, 160);
+  sessions.setColumnWidth(6, 380);
+  sessions.getRange('F:F').setWrap(true);
+  sessions.hideColumns(sessionHeaders.length);
   PropertiesService.getScriptProperties().setProperty('INQUIRY_SPREADSHEET_ID', book.getId());
   // Request mail authorization during setup, without sending an email.
   MailApp.getRemainingDailyQuota();
@@ -44,7 +62,7 @@ function literal(value) {
   return /^[=+\-@\t\r\n]/.test(value) ? "'" + value : value;
 }
 
-function findInquiry(sheet, id) {
+function findRecord(sheet, id) {
   const lastRow = sheet.getLastRow();
   if (lastRow <= 1) return null;
   return sheet.getRange(2, 1, lastRow - 1, 1).createTextFinder(id).matchEntireCell(true).findNext();
@@ -55,7 +73,7 @@ function notifyInquiry(sheet, id) {
   if (!lock.tryLock(5000)) return false;
   let details;
   try {
-    const existing = findInquiry(sheet, id);
+    const existing = findRecord(sheet, id);
     if (!existing) return false;
     const row = existing.getRow();
     details = sheet.getRange(row, 1, 1, originalHeaders.length).getDisplayValues()[0];
@@ -80,7 +98,7 @@ function notifyInquiry(sheet, id) {
     emailStatus = 'Failed';
   }
 
-  const current = findInquiry(sheet, id);
+  const current = findRecord(sheet, id);
   if (current) {
     sheet.getRange(current.getRow(), 7).setValue(emailStatus);
     SpreadsheetApp.flush();
@@ -99,6 +117,44 @@ function sendPendingInquiries() {
   }
 }
 
+function contextValues(context) {
+  return Object.keys(contextColumns).map(key => {
+    const value = context?.[key];
+    return typeof value === 'string' ? literal(value.slice(0, 250)) : '';
+  });
+}
+
+function saveVisitorSession(book, data) {
+  if (typeof data.sessionId !== 'string' || !/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(data.sessionId)
+      || !Number.isSafeInteger(data.version) || data.version < 1 || data.version > 10000
+      || !Number.isInteger(data.visibleSeconds) || data.visibleSeconds < 0 || data.visibleSeconds > 28800
+      || !Array.isArray(data.pages) || data.pages.length < 1 || data.pages.length > 50
+      || !data.pages.every(page => typeof page === 'string' && page.length <= 160 && /^\/(?:[a-z0-9-]+\/)*$/.test(page))) {
+    return json({ saved: false });
+  }
+  const sheet = book.getSheetByName(sessionSheetName);
+  if (!sheet) return json({ saved: false });
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(1000)) return json({ saved: false });
+  try {
+    const existing = findRecord(sheet, data.sessionId);
+    const row = existing ? existing.getRow() : sheet.getLastRow() + 1;
+    const previous = existing ? sheet.getRange(row, 1, 1, sessionHeaders.length).getValues()[0] : null;
+    if (previous && Number(previous[sessionHeaders.length - 1]) >= data.version) return json({ saved: true });
+    const now = new Date();
+    const context = previous ? previous.slice(8, sessionHeaders.length - 1).map(value => literal(String(value))) : contextValues(data.context);
+    sheet.getRange(row, 1, 1, sessionHeaders.length).setValues([[
+      data.sessionId, previous ? previous[1] : now, now,
+      data.visibleSeconds, data.pages.length, data.pages.join('\n'), data.pages[0], data.pages[data.pages.length - 1],
+      ...context, data.version,
+    ]]);
+    SpreadsheetApp.flush();
+    return json({ saved: true });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
 function doPost(event) {
   const properties = PropertiesService.getScriptProperties();
   const secret = properties.getProperty('INQUIRY_SHARED_SECRET');
@@ -111,11 +167,14 @@ function doPost(event) {
   }
   if (!secret || !bookId || !data || data.secret !== secret) return json({ saved: false });
 
+  const book = SpreadsheetApp.openById(bookId);
+  if (data.operation === 'session') return saveVisitorSession(book, data);
+
   const id = data.submissionId;
   if (typeof id !== 'string' || !/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(id)) {
     return json({ saved: false });
   }
-  const sheet = SpreadsheetApp.openById(bookId).getSheetByName(sheetName);
+  const sheet = book.getSheetByName(sheetName);
   if (data.operation === 'notify') return json({ notified: notifyInquiry(sheet, id) });
   if (data.operation && data.operation !== 'save') return json({ saved: false });
 
@@ -131,17 +190,14 @@ function doPost(event) {
   if (!lock.tryLock(5000)) return json({ saved: false });
   try {
     const lastRow = sheet.getLastRow();
-    const existing = findInquiry(sheet, id);
+    const existing = findRecord(sheet, id);
     if (existing) {
       const pending = sheet.getRange(existing.getRow(), 7).getValue() === 'Pending';
       return json({ saved: true, notificationPending: pending });
     }
 
     const row = lastRow + 1;
-    const context = Object.keys(contextColumns).map(key => {
-      const value = data.context?.[key];
-      return typeof value === 'string' ? literal(value.slice(0, 250)) : '';
-    });
+    const context = contextValues(data.context);
     sheet.getRange(row, 1, 1, headers.length).setValues([[
       id, new Date(), literal(data.name), literal(data.email), literal(data.organization),
       literal(data.message), 'Pending', ...context,

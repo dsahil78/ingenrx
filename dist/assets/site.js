@@ -1,6 +1,6 @@
 const privacyBanner = document.querySelector('.privacy-banner');
 if (privacyBanner) {
-  const preferenceKey = 'ingenrx-analytics-consent-v1';
+  const preferenceKey = 'ingenrx-analytics-consent-v2';
   const preferencesButton = document.querySelector('.privacy-preferences');
   let preference = '';
   let analyticsStarted = false;
@@ -12,6 +12,107 @@ if (privacyBanner) {
     try { return localStorage.getItem(preferenceKey) || ''; }
     catch { return preference; }
   }
+
+  const sessionKey = 'ingenrx-website-session-v1';
+  const sessionIdleMs = 30 * 60 * 1000;
+  const canonical = document.querySelector('link[rel="canonical"]');
+  const pagePath = canonical ? new URL(canonical.href).pathname : '';
+  let visit = null;
+  let trackingPage = false;
+  let visibleSince = null;
+  let heartbeat;
+
+  function readVisit() {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(sessionKey));
+      return saved && Array.isArray(saved.pages) && typeof saved.sessionId === 'string'
+        && Number.isFinite(saved.updatedAt) && Number.isFinite(saved.visibleMs) && Number.isInteger(saved.version)
+        ? saved : null;
+    }
+    catch { return null; }
+  }
+
+  function newVisit() {
+    const params = new URLSearchParams(location.search);
+    const previous = document.referrer ? new URL(document.referrer) : null;
+    const campaign = key => {
+      const value = params.get(key);
+      return value && /^[a-z0-9 ._-]{1,80}$/i.test(value) ? value : '';
+    };
+    return {
+      sessionId: crypto.randomUUID(), version: 0, pages: [], visibleMs: 0, updatedAt: Date.now(),
+      context: {
+        referrer: previous ? (previous.origin === location.origin ? previous.origin + previous.pathname : previous.origin).slice(0, 500) : '',
+        utmSource: campaign('utm_source'), utmMedium: campaign('utm_medium'), utmCampaign: campaign('utm_campaign'),
+      },
+    };
+  }
+
+  function expiredVisit() {
+    return !visit || Date.now() - visit.updatedAt >= sessionIdleMs || visit.visibleMs >= 8 * 60 * 60 * 1000;
+  }
+
+  function sendVisit() {
+    if (!visit || storedPreference() !== 'accepted') return;
+    visit.version += 1;
+    visit.updatedAt = Date.now();
+    try { sessionStorage.setItem(sessionKey, JSON.stringify(visit)); } catch { /* Page-local tracking remains available. */ }
+    fetch('/api/session/', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true,
+      body: JSON.stringify({
+        sessionId: visit.sessionId, version: visit.version, pages: visit.pages,
+        visibleSeconds: Math.floor(visit.visibleMs / 1000), context: visit.context,
+      }),
+    }).catch(() => { /* A later snapshot can recover the session. */ });
+  }
+
+  function recordVisibleTime() {
+    if (visibleSince === null || !visit || storedPreference() !== 'accepted') return;
+    const now = performance.now();
+    visit.visibleMs = Math.min(8 * 60 * 60 * 1000, visit.visibleMs + Math.max(0, now - visibleSince));
+    visibleSince = now;
+    sendVisit();
+  }
+
+  function stopVisitTimer() {
+    clearInterval(heartbeat);
+    visibleSince = null;
+  }
+
+  function syncVisit() {
+    if (storedPreference() !== 'accepted') {
+      stopVisitTimer();
+      trackingPage = false;
+      visit = null;
+      try { sessionStorage.removeItem(sessionKey); } catch { /* Storage may be unavailable. */ }
+      return;
+    }
+    if (!privacyBanner.dataset.analyticsSrc || !pagePath || document.visibilityState !== 'visible' || visibleSince !== null) return;
+    if (!trackingPage) visit = readVisit();
+    if (expiredVisit() || (!trackingPage && visit.pages.length >= 50)) {
+      visit = newVisit();
+      trackingPage = false;
+    }
+    if (!trackingPage) {
+      visit.pages.push(pagePath);
+      trackingPage = true;
+      sendVisit();
+    }
+    visibleSince = performance.now();
+    heartbeat = setInterval(recordVisibleTime, 60000);
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') {
+      recordVisibleTime();
+      stopVisitTimer();
+    } else syncVisit();
+  });
+  window.addEventListener('pagehide', () => {
+    recordVisibleTime();
+    stopVisitTimer();
+    trackingPage = false;
+  });
 
   function startAnalytics() {
     const path = privacyBanner.dataset.analyticsSrc;
@@ -29,6 +130,7 @@ if (privacyBanner) {
     preference = storedPreference();
     privacyBanner.hidden = preference === 'accepted' || preference === 'declined';
     startAnalytics();
+    syncVisit();
   }
 
   privacyBanner.querySelectorAll('[data-consent]').forEach(button => {
@@ -37,6 +139,7 @@ if (privacyBanner) {
       try { localStorage.setItem(preferenceKey, preference); } catch { storageUnavailable = true; }
       privacyBanner.hidden = true;
       startAnalytics();
+      syncVisit();
       if (openedFromFooter) preferencesButton.focus();
       openedFromFooter = false;
     });

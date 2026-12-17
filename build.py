@@ -435,7 +435,7 @@ def contact(p):
 def document(title, main, path, metadata=''):
     consent = f'''<section class="privacy-banner" aria-labelledby="privacy-banner-title" data-analytics-src="{esc(ANALYTICS_SCRIPT_PATH)}" hidden>
     <h2 id="privacy-banner-title">Your privacy choices</h2>
-    <p>Allow optional analytics to help us improve your experience. You can change your choice anytime in the footer. <a href="/privacy/">Privacy policy</a></p>
+    <p>Allow optional analytics, including anonymous page journeys, to help us improve your experience. You can change your choice anytime in the footer. <a href="/privacy/">Privacy policy</a></p>
     <div class="privacy-actions">
         <button type="button" class="privacy-choice" data-consent="declined">Decline</button>
         <button type="button" class="privacy-choice" data-consent="accepted">Accept analytics</button>

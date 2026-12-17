@@ -47,6 +47,12 @@ Enable Web Analytics in the Vercel project dashboard and redeploy. The build rea
 
 The footer and consent banner link to `/privacy/`, which describes the analytics and inquiry data handling. Review the notice against actual access, processing and retention practices before publication.
 
+### Individual website sessions
+
+After a visitor accepts analytics, the website also records a temporary anonymous browsing session. The browser sends cumulative snapshots to `api/session.mjs` as visitors navigate between pages, when a page becomes hidden, and roughly once per minute while a page is visible. The session expires after 30 minutes of inactivity. Snapshots include a random session ID, the page journey, estimated visible time, and available coarse device, location and referral details. They contain no contact information, raw IP addresses, full user-agent strings or URL query strings. Withdrawing consent stops recording and removes the temporary identifier from browser storage. Because session analytics expands the original consent scope, the updated banner requests a new choice.
+
+Replace the existing Apps Script with the latest `integrations/google-sheets.gs`, run `setup` and redeploy the existing web app version to activate the `Website sessions` tab. Each row is an individual session, updated using a monotonic snapshot version so out-of-order requests do not overwrite newer information. Session duration is approximate and can be incomplete if a visitor closes their browser before a request is delivered. The sheet is intended for modest website traffic. Review records and delete session data when no longer required for website analysis.
+
 ## Design and content
 
 The supplied brand palette is purple #4328B7, navy #101535, orange #FF7900, and slate #8D99AE. Geometric artwork follows the brand presentation. Appinventiv informed the scale of typography, navigation hierarchy, and service-led page structure. The project pages describe INGENrx client work with client names omitted.
