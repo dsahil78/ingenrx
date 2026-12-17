@@ -414,25 +414,24 @@ ol.service-output-grid li::before {
 .inquiry-status.is-error {
     color: #8c2331;
 }
-.inquiry-status.is-pending::before {
-    content: '';
-    display: inline-block;
-    width: 14px;
-    height: 14px;
-    margin-right: 9px;
-    border: 2px solid #d6ccfa;
-    border-top-color: var(--purple);
+.inquiry-confirmation {
+    padding: clamp(20px, 4vw, 44px) 0;
+    text-align: center;
+}
+.inquiry-check {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 24px;
     border-radius: 50%;
-    vertical-align: -2px;
-    animation: inquiry-spin .8s linear infinite;
-}
-@keyframes inquiry-spin {
-    to { transform: rotate(360deg); }
-}
-.inquiry-status.is-success {
-    padding: 12px 14px;
     background: #eaf5ee;
     color: #20543a;
-    border: 1px solid #bedcc9;
-    border-radius: 8px;
+    font-size: 28px;
+}
+.inquiry-confirmation h2 {
+    margin-bottom: 12px;
+}
+.inquiry-confirmation p {
+    margin-bottom: 28px;
 }

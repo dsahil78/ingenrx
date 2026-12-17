@@ -341,21 +341,29 @@ def contact(p):
             <a id="booking-link" class="button" hidden>Book a discovery call</a>
         </div>
         <form id="contact-form" action="/api/inquiry/" method="post" hidden>
-            <h2>Send us an inquiry</h2>
-            <p>Tell us about your project. We’ll follow up at the email address you provide.</p>
-            <fieldset class="inquiry-fields">
-                <legend class="visually-hidden">Project inquiry</legend>
-                <div class="form-row">
-                    <label>Name<input name="name" autocomplete="name" maxlength="120" required></label>
-                    <label>Work email<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
-                </div>
-                <label>Organization<input name="organization" autocomplete="organization" maxlength="160" required></label>
-                <label>What would you like help with?<textarea name="message" rows="5" maxlength="4000" required></textarea></label>
-                <div hidden><label>Website<input name="website" autocomplete="off" tabindex="-1"></label></div>
-                <button class="button" type="submit">Send inquiry</button>
-            </fieldset>
-            <p id="inquiry-status" class="inquiry-status" role="status"></p>
-            <a class="text-link" id="inquiry-email-fallback" hidden>Open in email app</a>
+            <div id="inquiry-inputs">
+                <h2>Send us an inquiry</h2>
+                <p>Tell us about your project. We’ll follow up at the email address you provide.</p>
+                <fieldset class="inquiry-fields">
+                    <legend class="visually-hidden">Project inquiry</legend>
+                    <div class="form-row">
+                        <label>Name<input name="name" autocomplete="name" maxlength="120" required></label>
+                        <label>Work email<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+                    </div>
+                    <label>Organization<input name="organization" autocomplete="organization" maxlength="160" required></label>
+                    <label>What would you like help with?<textarea name="message" rows="5" maxlength="4000" required></textarea></label>
+                    <div hidden><label>Website<input name="website" autocomplete="off" tabindex="-1"></label></div>
+                    <button class="button" type="submit">Send inquiry</button>
+                </fieldset>
+                <p id="inquiry-status" class="inquiry-status" role="status"></p>
+                <a class="text-link" id="inquiry-email-fallback" hidden>Open in email app</a>
+            </div>
+            <section class="inquiry-confirmation" id="inquiry-confirmation" hidden aria-labelledby="inquiry-thanks">
+                <span class="inquiry-check" aria-hidden="true">✓</span>
+                <h2 id="inquiry-thanks" tabindex="-1">Thank you for reaching out.</h2>
+                <p>We’ve received your inquiry and will be in touch soon.</p>
+                <button class="button secondary" id="inquiry-again" type="button">Send another inquiry</button>
+            </section>
         </form>
     </div></section>'''
 def document(title, main, path, metadata=''):

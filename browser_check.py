@@ -120,19 +120,22 @@ with sync_playwright() as p:
     fallback = page.get_by_role('link', name='Open in email app')
     assert fallback.is_visible()
     assert fallback.get_attribute('href').startswith('mailto:contact@ingenrx.com?')
-    with page.expect_request('**/api/inquiry/'):
+    with page.expect_request(lambda request: request.method == 'POST' and '/api/inquiry/' in request.url):
         button.click()
-    status.get_by_text('Saving your inquiry…').wait_for()
-    assert page.get_by_role('button', name='Submitting…').is_disabled()
+    page.get_by_role('button', name='Sending…').wait_for()
+    assert page.get_by_role('button', name='Sending…').is_disabled()
+    assert status.inner_text() == ''
+    assert page.locator('#inquiry-confirmation').is_hidden()
     pending_requests[0].fulfill(status=200, json={'message': 'Thanks. We’ve received your inquiry.'})
-    status.get_by_text('Thanks. We’ve received your inquiry.').wait_for()
-    assert status.evaluate("el => el.classList.contains('is-success')")
+    page.get_by_role('heading', name='Thank you for reaching out.').wait_for()
+    assert page.locator('#inquiry-inputs').is_hidden()
     assert page.locator('#contact-email').get_attribute('href') == 'mailto:contact@ingenrx.com'
     assert submissions[0] == submissions[1]
     assert submissions[1]['organization'] == 'Example company'
     assert submissions[1]['email'] == 'test@example.com'
-    assert page.get_by_label('Organization').input_value() == ''
     assert fallback.is_hidden()
+    page.get_by_role('button', name='Send another inquiry').click()
+    assert page.get_by_label('Organization').input_value() == ''
     page.unroute('**/api/inquiry/', inquiry_response)
     print('Mobile navigation, inquiry submission, retry, and field reset passed.')
     pages = list(Path('dist').rglob('index.html'))

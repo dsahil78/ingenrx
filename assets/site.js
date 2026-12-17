@@ -212,6 +212,8 @@ const form = document.querySelector('#contact-form');
 if (form) {
   const fields = form.querySelector('fieldset');
   const button = form.querySelector('button[type="submit"]');
+  const inputs = document.querySelector('#inquiry-inputs');
+  const confirmation = document.querySelector('#inquiry-confirmation');
   const status = document.querySelector('#inquiry-status');
   const emailFallback = document.querySelector('#inquiry-email-fallback');
   const fallback = 'We couldn’t send your inquiry. Please try again or email us directly.';
@@ -220,12 +222,21 @@ if (form) {
   form.addEventListener('input', () => {
     submissionId = undefined;
     status.textContent = '';
-    status.classList.remove('is-error', 'is-pending', 'is-success');
+    status.classList.remove('is-error');
     emailFallback.hidden = true;
+  });
+  form.addEventListener('focusin', () => {
+    fetch(form.action, { signal: AbortSignal.timeout(3500), cache: 'no-store' })
+      .catch(() => { /* Submission will still make its own request. */ });
+  }, { once: true });
+  document.querySelector('#inquiry-again').addEventListener('click', () => {
+    confirmation.hidden = true;
+    inputs.hidden = false;
+    form.elements.namedItem('name').focus();
   });
   form.addEventListener('submit', async event => {
     event.preventDefault();
-    if (fields.disabled || !form.reportValidity()) return;
+    if (fields.disabled || inputs.hidden || !form.reportValidity()) return;
 
     submissionId ??= crypto.randomUUID();
     const data = Object.fromEntries(new FormData(form));
@@ -234,10 +245,9 @@ if (form) {
     emailFallback.href = `${document.querySelector('#contact-email').getAttribute('href')}?subject=${subject}&body=${body}`;
     emailFallback.hidden = true;
     fields.disabled = true;
-    button.textContent = 'Submitting…';
-    status.textContent = 'Saving your inquiry…';
-    status.classList.remove('is-error', 'is-success');
-    status.classList.add('is-pending');
+    button.textContent = 'Sending…';
+    status.textContent = '';
+    status.classList.remove('is-error');
 
     try {
       const result = await fetch(form.action, {
@@ -245,6 +255,7 @@ if (form) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...data, submissionId }),
         signal: AbortSignal.timeout(16000),
+        keepalive: true,
       });
       const payload = await result.json();
       if (!result.ok) {
@@ -255,14 +266,15 @@ if (form) {
       }
       form.reset();
       submissionId = undefined;
-      status.textContent = payload.message;
-      status.classList.add('is-success');
+      inputs.hidden = true;
+      confirmation.hidden = false;
+      document.querySelector('#inquiry-thanks').focus({ preventScroll: true });
+      confirmation.scrollIntoView({ block: 'center', behavior: 'instant' });
     } catch {
       status.textContent = fallback;
       status.classList.add('is-error');
       emailFallback.hidden = false;
     } finally {
-      status.classList.remove('is-pending');
       fields.disabled = false;
       button.textContent = 'Send inquiry';
     }
