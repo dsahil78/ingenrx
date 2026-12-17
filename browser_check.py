@@ -23,31 +23,55 @@ with sync_playwright() as p:
     assert banner.bounding_box()['width'] <= 296
     assert not analytics_requests
     assert not visit_snapshots
-    page.get_by_role('button', name='Decline', exact=True).click()
+    configured = banner.get_attribute('data-analytics-src') == '/_vercel/insights/script.js'
+    page.get_by_role('button', name='Configure', exact=True).click()
+    assert banner.get_by_text('Always active', exact=True).is_visible()
+    aggregate = page.get_by_role('checkbox', name='Website analytics')
+    journeys = page.get_by_role('checkbox', name='Visit journeys')
+    assert not aggregate.is_checked() and not journeys.is_checked()
+    aggregate.check()
+    page.get_by_role('button', name='Save preferences').click()
     assert banner.is_hidden()
-    page.goto('http://localhost:4173/privacy/', wait_until='networkidle')
-    assert banner.is_hidden()
-    assert not analytics_requests
-    assert not visit_snapshots
-    page.get_by_role('button', name='Privacy preferences').click()
-    assert banner.is_visible()
-    page.get_by_role('button', name='Accept analytics').click()
-    assert banner.is_hidden()
-    if banner.get_attribute('data-analytics-src') == '/_vercel/insights/script.js':
+    if configured:
         page.wait_for_function('typeof window.testAnalyticsFilter === "function"')
         assert page.evaluate('window.testAnalyticsFilter({url:location.href}) !== null')
         assert len(analytics_requests) == 1
+    assert not visit_snapshots
+    page.get_by_role('button', name='Privacy preferences').click()
+    assert aggregate.is_checked() and not journeys.is_checked()
+    aggregate.uncheck()
+    journeys.check()
+    page.get_by_role('button', name='Save preferences').click()
+    if configured:
+        assert page.evaluate('window.testAnalyticsFilter({url:location.href}) === null')
         page.wait_for_timeout(1200)
-        assert visit_snapshots and visit_snapshots[-1]['pages'] == ['/privacy/']
+        assert visit_snapshots and visit_snapshots[-1]['pages'] == ['/']
         visit_id = visit_snapshots[-1]['sessionId']
         page.goto('http://localhost:4173/about/', wait_until='networkidle')
         assert visit_snapshots[-1]['sessionId'] == visit_id
-        assert visit_snapshots[-1]['pages'] == ['/privacy/', '/about/']
+        assert visit_snapshots[-1]['pages'] == ['/', '/about/']
         assert visit_snapshots[-1]['visibleSeconds'] >= 1
+        assert len(analytics_requests) == 1
     page.get_by_role('button', name='Privacy preferences').click()
-    page.get_by_role('button', name='Decline', exact=True).click()
+    assert not aggregate.is_checked() and journeys.is_checked()
+    journeys.uncheck()
+    page.get_by_role('button', name='Save preferences').click()
     assert banner.is_hidden()
-    if analytics_requests:
+    assert page.evaluate("sessionStorage.getItem('ingenrx-website-session-v1')") is None
+    page.evaluate("localStorage.removeItem('ingenrx-privacy-preferences-v3')")
+    page.goto('http://localhost:4173/privacy/', wait_until='networkidle')
+    assert banner.is_visible()
+    page.get_by_role('button', name='Accept all', exact=True).click()
+    assert banner.is_hidden()
+    page.get_by_role('button', name='Privacy preferences').click()
+    assert aggregate.is_checked() and journeys.is_checked()
+    if configured:
+        page.wait_for_function('typeof window.testAnalyticsFilter === "function"')
+        assert page.evaluate('window.testAnalyticsFilter({url:location.href}) !== null')
+    page.get_by_role('button', name='Back', exact=True).click()
+    page.get_by_role('button', name='Only essential', exact=True).click()
+    assert banner.is_hidden()
+    if configured:
         assert page.evaluate('window.testAnalyticsFilter({url:location.href}) === null')
     request_count = len(analytics_requests)
     visit_count = len(visit_snapshots)
@@ -56,7 +80,7 @@ with sync_playwright() as p:
     assert banner.is_hidden()
     assert len(analytics_requests) == request_count
     assert len(visit_snapshots) == visit_count
-    print('Privacy banner, stored preference, analytics consent and withdrawal passed.')
+    print('Granular analytics preferences, independent tracking, acceptance and withdrawal passed.')
     for width in (390, 1440):
         page.set_viewport_size({'width':width, 'height':900})
         for route in ('/', '/services/digital-transformation/'):

@@ -131,11 +131,31 @@
         </div>
     </div>
 </footer><section class="privacy-banner" aria-labelledby="privacy-banner-title" data-analytics-src="" hidden>
-    <h2 id="privacy-banner-title">Your privacy choices</h2>
-    <p>Allow optional analytics, including anonymous page journeys, to help us improve your experience. You can change your choice anytime in the footer. <a href="/privacy/">Privacy policy</a></p>
-    <div class="privacy-actions">
-        <button type="button" class="privacy-choice" data-consent="declined">Decline</button>
-        <button type="button" class="privacy-choice" data-consent="accepted">Accept analytics</button>
+    <h2 id="privacy-banner-title">About your privacy</h2>
+    <p>We use essential browser storage to remember your preferences. Optional analytics and visit journeys help us improve INGENrx. Choose what you'd like to allow. <a href="/privacy/">Privacy policy</a>.</p>
+    <div class="privacy-actions" id="privacy-quick-choices">
+        <button type="button" class="privacy-choice" id="privacy-configure" aria-controls="privacy-configuration" aria-expanded="false">Configure</button>
+        <button type="button" class="privacy-choice" data-consent="declined">Only essential</button>
+        <button type="button" class="privacy-choice" data-consent="accepted">Accept all</button>
     </div>
+    <div id="privacy-configuration" hidden>
+        <div class="privacy-category">
+            <div><h3>Essential storage</h3><p>Remembers your privacy preferences.</p></div>
+            <span class="privacy-essential-status">Always active</span>
+        </div>
+        <label class="privacy-category" for="privacy-analytics">
+            <span><strong id="privacy-analytics-label">Website analytics</strong><span class="privacy-category-description" id="privacy-analytics-description">Aggregate traffic, device, location and referral information.</span></span>
+            <input type="checkbox" id="privacy-analytics" aria-labelledby="privacy-analytics-label" aria-describedby="privacy-analytics-description">
+        </label>
+        <label class="privacy-category" for="privacy-journeys">
+            <span><strong id="privacy-journeys-label">Visit journeys</strong><span class="privacy-category-description" id="privacy-journeys-description">Group pages visited, approximate location, device and estimated visit duration into anonymous sessions.</span></span>
+            <input type="checkbox" id="privacy-journeys" aria-labelledby="privacy-journeys-label" aria-describedby="privacy-journeys-description">
+        </label>
+        <div class="privacy-configuration-actions">
+            <button type="button" class="privacy-choice" id="privacy-back">Back</button>
+            <button type="button" class="privacy-choice" id="privacy-save">Save preferences</button>
+        </div>
+    </div>
+    <p class="privacy-choice-note">Change your preference anytime in the footer.</p>
 </section></body>
 </html>

@@ -1,17 +1,44 @@
 const privacyBanner = document.querySelector('.privacy-banner');
 if (privacyBanner) {
-  const preferenceKey = 'ingenrx-analytics-consent-v2';
+  const preferenceKey = 'ingenrx-privacy-preferences-v3';
+  const legacyKey = 'ingenrx-analytics-consent-v2';
   const preferencesButton = document.querySelector('.privacy-preferences');
-  let preference = '';
+  const quickChoices = privacyBanner.querySelector('#privacy-quick-choices');
+  const configuration = privacyBanner.querySelector('#privacy-configuration');
+  const configureButton = privacyBanner.querySelector('#privacy-configure');
+  const analyticsCheckbox = privacyBanner.querySelector('#privacy-analytics');
+  const journeysCheckbox = privacyBanner.querySelector('#privacy-journeys');
+  let preference = null;
   let analyticsStarted = false;
   let openedFromFooter = false;
   let storageUnavailable = false;
 
   function storedPreference() {
     if (storageUnavailable) return preference;
-    try { return localStorage.getItem(preferenceKey) || ''; }
-    catch { return preference; }
+    try {
+      const saved = JSON.parse(localStorage.getItem(preferenceKey));
+      return saved && typeof saved.analytics === 'boolean' && typeof saved.journeys === 'boolean' ? saved : null;
+    }
+    catch { return null; }
   }
+
+  function storePreference(next) {
+    preference = next;
+    try {
+      localStorage.setItem(preferenceKey, JSON.stringify(next));
+      localStorage.removeItem(legacyKey);
+    } catch { storageUnavailable = true; }
+  }
+
+  // Preserve choices made under the previous banner, which described both analytics purposes.
+  try {
+    if (!storedPreference()) {
+      const legacy = localStorage.getItem(legacyKey);
+      if (legacy === 'accepted' || legacy === 'declined') {
+        storePreference({ analytics: legacy === 'accepted', journeys: legacy === 'accepted' });
+      }
+    }
+  } catch { storageUnavailable = true; }
 
   const sessionKey = 'ingenrx-website-session-v1';
   const sessionIdleMs = 30 * 60 * 1000;
@@ -53,7 +80,7 @@ if (privacyBanner) {
   }
 
   function sendVisit() {
-    if (!visit || storedPreference() !== 'accepted') return;
+    if (!visit || !storedPreference()?.journeys) return;
     visit.version += 1;
     visit.updatedAt = Date.now();
     try { sessionStorage.setItem(sessionKey, JSON.stringify(visit)); } catch { /* Page-local tracking remains available. */ }
@@ -67,7 +94,7 @@ if (privacyBanner) {
   }
 
   function recordVisibleTime() {
-    if (visibleSince === null || !visit || storedPreference() !== 'accepted') return;
+    if (visibleSince === null || !visit || !storedPreference()?.journeys) return;
     const now = performance.now();
     visit.visibleMs = Math.min(8 * 60 * 60 * 1000, visit.visibleMs + Math.max(0, now - visibleSince));
     visibleSince = now;
@@ -80,7 +107,7 @@ if (privacyBanner) {
   }
 
   function syncVisit() {
-    if (storedPreference() !== 'accepted') {
+    if (!storedPreference()?.journeys) {
       stopVisitTimer();
       trackingPage = false;
       visit = null;
@@ -116,10 +143,10 @@ if (privacyBanner) {
 
   function startAnalytics() {
     const path = privacyBanner.dataset.analyticsSrc;
-    if (!path || analyticsStarted || storedPreference() !== 'accepted') return;
+    if (!path || analyticsStarted || !storedPreference()?.analytics) return;
     analyticsStarted = true;
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-    window.va('beforeSend', event => storedPreference() === 'accepted' ? event : null);
+    window.va('beforeSend', event => storedPreference()?.analytics ? event : null);
     const script = document.createElement('script');
     script.src = path;
     script.async = true;
@@ -128,32 +155,57 @@ if (privacyBanner) {
 
   function syncPreference() {
     preference = storedPreference();
-    privacyBanner.hidden = preference === 'accepted' || preference === 'declined';
+    privacyBanner.hidden = preference !== null;
+    configuration.hidden = true;
+    quickChoices.hidden = false;
+    configureButton.setAttribute('aria-expanded', 'false');
     startAnalytics();
     syncVisit();
   }
 
+  function configurePreferences() {
+    const saved = storedPreference();
+    analyticsCheckbox.checked = saved?.analytics === true;
+    journeysCheckbox.checked = saved?.journeys === true;
+    privacyBanner.hidden = false;
+    quickChoices.hidden = true;
+    configuration.hidden = false;
+    configureButton.setAttribute('aria-expanded', 'true');
+    analyticsCheckbox.focus();
+  }
+
+  function savePreferences(next) {
+    storePreference(next);
+    syncPreference();
+    if (openedFromFooter) preferencesButton.focus();
+    openedFromFooter = false;
+  }
+
   privacyBanner.querySelectorAll('[data-consent]').forEach(button => {
     button.addEventListener('click', () => {
-      preference = button.dataset.consent;
-      try { localStorage.setItem(preferenceKey, preference); } catch { storageUnavailable = true; }
-      privacyBanner.hidden = true;
-      startAnalytics();
-      syncVisit();
-      if (openedFromFooter) preferencesButton.focus();
-      openedFromFooter = false;
+      const accepted = button.dataset.consent === 'accepted';
+      savePreferences({ analytics: accepted, journeys: accepted });
     });
+  });
+  configureButton.addEventListener('click', configurePreferences);
+  privacyBanner.querySelector('#privacy-save').addEventListener('click', () => {
+    savePreferences({ analytics: analyticsCheckbox.checked, journeys: journeysCheckbox.checked });
+  });
+  privacyBanner.querySelector('#privacy-back').addEventListener('click', () => {
+    configuration.hidden = true;
+    quickChoices.hidden = false;
+    configureButton.setAttribute('aria-expanded', 'false');
+    configureButton.focus();
   });
   preferencesButton.hidden = false;
   preferencesButton.addEventListener('click', () => {
     openedFromFooter = true;
-    privacyBanner.hidden = false;
-    privacyBanner.querySelector('button').focus();
+    configurePreferences();
   });
   window.addEventListener('storage', event => {
     if (event.key === preferenceKey || event.key === null) syncPreference();
   });
-  window.addEventListener('pageshow', syncPreference);
+  window.addEventListener('pageshow', event => { if (event.persisted) syncPreference(); });
   syncPreference();
 }
 
