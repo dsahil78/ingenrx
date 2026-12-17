@@ -8,15 +8,36 @@ from design import home_opening
 ROOT = Path(__file__).parent
 OUT = ROOT / 'dist'
 SITE_URL = os.environ.get('SITE_URL', 'https://www.ingenrx.com').rstrip('/')
-observability_config = json.loads(os.environ.get('VERCEL_OBSERVABILITY_CLIENT_CONFIG') or '{}')
-analytics_config = observability_config.get('analytics') or {}
-ANALYTICS_SCRIPT_PATH = os.environ.get('ANALYTICS_SCRIPT_PATH', analytics_config.get('scriptSrc') or (
-    '/_vercel/insights/script.js' if os.environ.get('VERCEL') == '1' else ''))
 origin = urlsplit(SITE_URL)
 if origin.scheme != 'https' or not origin.hostname or origin.path or origin.query or origin.fragment or origin.username:
     raise SystemExit('SITE_URL must be an HTTPS origin, such as https://www.ingenrx.com.')
-if ANALYTICS_SCRIPT_PATH and not re.fullmatch(r'/(?:[a-zA-Z0-9_-]+/)+script\.js', ANALYTICS_SCRIPT_PATH):
-    raise SystemExit('ANALYTICS_SCRIPT_PATH must be the Vercel analytics script path, such as /_vercel/insights/script.js.')
+
+def analytics_script_path():
+    raw_config = os.environ.get('VERCEL_OBSERVABILITY_CLIENT_CONFIG') or ''
+    try:
+        config = json.loads(raw_config or '{}')
+        analytics = config.get('analytics') or {}
+        automatic = analytics.get('scriptSrc')
+    except (ValueError, AttributeError):
+        automatic = None
+    override = os.environ.get('ANALYTICS_SCRIPT_PATH')
+    for candidate in (override, automatic):
+        if not isinstance(candidate, str) or not candidate.strip():
+            continue
+        try:
+            url = urlsplit(candidate.strip())
+        except ValueError:
+            continue
+        same_origin = not (url.scheme or url.netloc) or (url.scheme, url.netloc) == (origin.scheme, origin.netloc)
+        if same_origin and not url.fragment and re.fullmatch(r'/(?:[a-zA-Z0-9_.-]+/)+script\.js', url.path) and not any(part in ('.', '..') for part in url.path.split('/')):
+            return url.path + ('?' + url.query if url.query else '')
+    # Vercel provides a documented compatibility route after Web Analytics is enabled.
+    # Optional analytics configuration must not prevent the website from building.
+    if os.environ.get('VERCEL') == '1' or raw_config or override:
+        return '/_vercel/insights/script.js'
+    return ''
+
+ANALYTICS_SCRIPT_PATH = analytics_script_path()
 shutil.copytree(ROOT / 'assets', OUT / 'assets', dirs_exist_ok=True)
 esc = html.escape
 lines = (ROOT / 'content/website-copy.txt').read_text().splitlines()
