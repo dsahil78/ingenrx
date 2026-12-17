@@ -1,3 +1,9 @@
 User-agent: *
 Allow: /
-Sitemap: https://ingenrx.com/sitemap.xml
+Disallow: /api/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /api/
+
+Sitemap: https://www.ingenrx.com/sitemap.xml

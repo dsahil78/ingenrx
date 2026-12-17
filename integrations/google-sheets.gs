@@ -1,14 +1,26 @@
 const sheetName = 'Inquiries';
 const recipient = 'contact@ingenrx.com';
-const headers = ['Submission ID', 'Received at', 'Name', 'Email', 'Organization', 'Message', 'Email status'];
+const originalHeaders = ['Submission ID', 'Received at', 'Name', 'Email', 'Organization', 'Message', 'Email status'];
+const contextColumns = {
+  country: 'Country', region: 'Region', device: 'Device', browser: 'Browser',
+  operatingSystem: 'Operating system', referrer: 'Referrer', utmSource: 'UTM source',
+  utmMedium: 'UTM medium', utmCampaign: 'UTM campaign',
+};
+const headers = [...originalHeaders, ...Object.values(contextColumns)];
 
 // Run from the Apps Script editor attached to the private spreadsheet.
 function setup() {
   const book = SpreadsheetApp.getActiveSpreadsheet();
   const sheet = book.getSheetByName(sheetName) || book.insertSheet(sheetName);
+  const missingColumns = headers.length - sheet.getMaxColumns();
+  if (missingColumns > 0) sheet.insertColumnsAfter(sheet.getMaxColumns(), missingColumns);
   const header = sheet.getRange(1, 1, 1, headers.length);
-  if (sheet.getLastRow() && header.getValues()[0].join('|') !== headers.join('|')) {
-    throw new Error('Use an empty Inquiries tab or restore its original column headings.');
+  if (sheet.getLastRow()) {
+    const existing = header.getValues()[0];
+    if (originalHeaders.some((name, index) => existing[index] !== name)
+        || headers.some((name, index) => index >= originalHeaders.length && existing[index] && existing[index] !== name)) {
+      throw new Error('The Inquiries tab uses different column headings. Preserve the existing columns before running setup.');
+    }
   }
   header.setValues([headers]).setFontWeight('bold');
   sheet.setFrozenRows(1);
@@ -46,7 +58,7 @@ function notifyInquiry(sheet, id) {
     const existing = findInquiry(sheet, id);
     if (!existing) return false;
     const row = existing.getRow();
-    details = sheet.getRange(row, 1, 1, headers.length).getDisplayValues()[0];
+    details = sheet.getRange(row, 1, 1, originalHeaders.length).getDisplayValues()[0];
     if (details[6] !== 'Pending') return details[6] === 'Sent' || details[6] === 'Sending';
     // Claim the record before releasing the lock, so other inquiries can be saved during email delivery.
     sheet.getRange(row, 7).setValue('Sending');
@@ -81,7 +93,7 @@ function sendPendingInquiries() {
   const sheet = SpreadsheetApp.openById(bookId).getSheetByName(sheetName);
   const lastRow = sheet.getLastRow();
   if (lastRow <= 1) return;
-  const entries = sheet.getRange(2, 1, lastRow - 1, headers.length).getValues();
+  const entries = sheet.getRange(2, 1, lastRow - 1, originalHeaders.length).getValues();
   for (const entry of entries.filter(row => row[6] === 'Pending').slice(0, 10)) {
     notifyInquiry(sheet, entry[0]);
   }
@@ -126,9 +138,13 @@ function doPost(event) {
     }
 
     const row = lastRow + 1;
+    const context = Object.keys(contextColumns).map(key => {
+      const value = data.context?.[key];
+      return typeof value === 'string' ? literal(value.slice(0, 250)) : '';
+    });
     sheet.getRange(row, 1, 1, headers.length).setValues([[
       id, new Date(), literal(data.name), literal(data.email), literal(data.organization),
-      literal(data.message), 'Pending',
+      literal(data.message), 'Pending', ...context,
     ]]);
     SpreadsheetApp.flush();
 

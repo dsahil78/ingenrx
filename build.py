@@ -7,10 +7,16 @@ from design import home_opening
 
 ROOT = Path(__file__).parent
 OUT = ROOT / 'dist'
-SITE_URL = os.environ.get('SITE_URL', 'https://ingenrx.com').rstrip('/')
+SITE_URL = os.environ.get('SITE_URL', 'https://www.ingenrx.com').rstrip('/')
+observability_config = json.loads(os.environ.get('VERCEL_OBSERVABILITY_CLIENT_CONFIG') or '{}')
+analytics_config = observability_config.get('analytics') or {}
+ANALYTICS_SCRIPT_PATH = os.environ.get('ANALYTICS_SCRIPT_PATH', analytics_config.get('scriptSrc') or (
+    '/_vercel/insights/script.js' if os.environ.get('VERCEL') == '1' else ''))
 origin = urlsplit(SITE_URL)
 if origin.scheme != 'https' or not origin.hostname or origin.path or origin.query or origin.fragment or origin.username:
-    raise SystemExit('SITE_URL must be an HTTPS origin, such as https://ingenrx.com.')
+    raise SystemExit('SITE_URL must be an HTTPS origin, such as https://www.ingenrx.com.')
+if ANALYTICS_SCRIPT_PATH and not re.fullmatch(r'/(?:[a-zA-Z0-9_-]+/)+script\.js', ANALYTICS_SCRIPT_PATH):
+    raise SystemExit('ANALYTICS_SCRIPT_PATH must be the Vercel analytics script path, such as /_vercel/insights/script.js.')
 shutil.copytree(ROOT / 'assets', OUT / 'assets', dirs_exist_ok=True)
 esc = html.escape
 lines = (ROOT / 'content/website-copy.txt').read_text().splitlines()
@@ -18,11 +24,12 @@ pages = []
 for i, line in enumerate(lines):
     if line.startswith('/'):
         route = line.split('  •')[0].strip()
-        title = line.split('SEO title: ')[-1] if 'SEO title: ' in line else lines[i-1] + ' | INGENrx'
+        fields = dict(part.split(': ', 1) for part in line.split('  •  ')[1:])
+        title = fields.get('SEO title', lines[i-1] + ' | INGENrx')
         end = next((j-1 for j in range(i+1, len(lines)) if lines[j].startswith('/')), len(lines))
         body = lines[i+1:end]
         if 'Shared footer' in body: body = body[:body.index('Shared footer')]
-        pages.append(dict(path=route, name=lines[i-1], title=title, lines=body))
+        pages.append(dict(path=route, name=lines[i-1], title=title, description=fields.get('SEO description', ''), lines=body))
 by_path = {p['path']: p for p in pages}
 services = [p for p in pages if p['path'].startswith('/services/') and p['path'].count('/') == 2]
 industries = [p for p in pages if p['path'].startswith('/industries/') and 'business-functions' not in p['path']]
@@ -32,7 +39,7 @@ for study in json.loads((ROOT / 'content/case-studies.json').read_text()):
     case_studies.append(dict(
         path='/project-examples/' + study['slug'],
         name=study['name'],
-        title=study['name'] + ' Case Study | INGENrx',
+        title=study.get('seo_title', study['name'] + ' Case Study | INGENrx'),
         lines=[study['name'], study['summary']],
         study=study,
     ))
@@ -77,7 +84,59 @@ def nav(path):
     insight_headings = [line.removeprefix('## ') for line in by_path['/insights']['lines'] if line.startswith('## ')]
     insight_menu = links([('All insights', '/insights/')] + [(heading, '/insights/#' + heading_id(heading)) for heading in insight_headings])
     return '''<a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="container nav-wrap"><a class="brand" href="/" aria-label="INGENrx home"><img class="brand-original" src="/assets/logo.svg" alt="INGENrx Consulting" width="53" height="64"><img class="brand-reversed" src="/assets/logo.svg" alt="" aria-hidden="true" width="53" height="64"></a><button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation"><span></span><span></span></button><nav id="primary-nav" aria-label="Main navigation">'''+a('About','/about/','nav-about')+dropdown('Services',service_menu,True)+dropdown('Industries',industry_menu)+dropdown('Our Projects',project_menu)+dropdown('Insights',insight_menu)+a("Let’s talk",'/contact/','button nav-cta')+'</nav></div></header>'
-def footer(): return '''<footer><div class="container"><div class="footer-top"><a class="footer-brand" href="/">INGEN<span>rx</span><small>CONSULTING</small></a><p>Improve processes. Build digital products.<br>Put AI to work.</p><a class="text-link" href="/contact/">Start a conversation</a></div><div class="footer-bottom"><span>© 2026 INGENrx Consulting</span><div><a href="/about/">About</a><a href="/services/">Services</a><a href="/industries/">Industries</a><a href="/project-examples/">Our Projects</a><a href="/insights/">Insights</a><a href="/contact/">Contact</a></div><span>United States · Canada · India</span></div></div></footer>'''
+def footer():
+    groups = [
+        ('Digital solutions', [
+            ('Digital transformation', '/services/digital-transformation/'),
+            ('Web development', '/services/digital-transformation/web-development/'),
+            ('Mobile app development', '/services/digital-transformation/mobile-app-development/'),
+            ('Product management', '/services/digital-transformation/product-management-development/'),
+            ('eCommerce development', '/services/digital-transformation/ecommerce/'),
+            ('Digital marketing & SEO', '/services/digital-transformation/digital-marketing-seo/'),
+        ]),
+        ('Business consulting', [
+            ('Process mapping', '/services/process-mapping/'),
+            ('Process improvement', '/services/process-improvement/'),
+            ('AI enablement & adoption', '/services/ai-enablement-adoption/'),
+            ('IT infrastructure', '/services/infrastructure-optimization/'),
+            ('Program & project management', '/services/program-project-management/'),
+            ('ESG reporting', '/services/esg-reporting/'),
+        ]),
+        ('Company', [
+            ('About us', '/about/'),
+            ('Our services', '/services/'),
+            ('Industries', '/industries/'),
+            ('Our projects', '/project-examples/'),
+            ('Insights', '/insights/'),
+            ('Contact us', '/contact/'),
+        ]),
+    ]
+    navigation = ''.join(
+        '<div class="footer-links"><h2>'+esc(label)+'</h2><ul>'+
+        ''.join('<li>'+a(name,url,'')+'</li>' for name,url in links)+'</ul></div>'
+        for label,links in groups
+    )
+    return f'''<footer class="site-footer">
+    <div class="container">
+        <div class="footer-main">
+            <div class="footer-identity">
+                <a class="footer-brand" href="/" aria-label="INGENrx Consulting home">INGEN<span>rx</span><small>CONSULTING</small></a>
+                <p>Digital product development, process improvement and AI consulting.</p>
+                <a class="footer-email" href="mailto:contact@ingenrx.com">contact@ingenrx.com</a>
+                <a class="footer-social" href="https://www.linkedin.com/company/ingenrx/home/"><span class="footer-social-icon" aria-hidden="true">in</span>LinkedIn</a>
+            </div>
+            <nav class="footer-navigation" aria-label="Footer navigation">{navigation}</nav>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 INGENrx Consulting LLC</span>
+            <span class="footer-presence">United States · Canada · India</span>
+            <div class="footer-legal">
+                <a href="/privacy/">Privacy Policy</a>
+                <button class="privacy-preferences" type="button" hidden>Privacy preferences</button>
+            </div>
+        </div>
+    </div>
+</footer>'''
 def cta(): return '''<section class="closing"><div class="container closing-inner"><div><h2>Where should<br>we start<span>?</span></h2></div><div><p>Tell us what you want to improve or build. We’ll discuss the outcome, what’s getting in the way, and where it makes sense to start.</p>'''+a('Request a discovery call','/contact/','button white')+'</div></div></section>'
 def project_cards():
     cards = []
@@ -302,6 +361,7 @@ def service_detail(page):
 
 def detail(p):
     head,desc=intro(p); body=[]; cards=[]
+    privacy = p['path']=='/privacy'
     def flush():
         if cards: body.append('<div class="detail-cards">'+''.join(cards)+'</div>'); cards.clear()
     start=1 if p['path'].startswith('/project-examples/') else (2 if desc else 1)
@@ -318,9 +378,14 @@ def detail(p):
         elif line.startswith('## ') or (len(line)<65 and not line.endswith('.')):
             heading = line.removeprefix('## ')
             flush(); body.append('<h2 id="'+heading_id(heading)+'">'+esc(heading)+'</h2>')
-        else: flush(); body.append('<p>'+esc(line)+'</p>')
+        else:
+            flush()
+            paragraph = esc(line)
+            if privacy:
+                paragraph = paragraph.replace('contact@ingenrx.com', '<a href="mailto:contact@ingenrx.com">contact@ingenrx.com</a>')
+            css = ' class="policy-date"' if privacy and line.startswith('Last updated ') else ''
+            body.append('<p'+css+'>'+paragraph+'</p>')
     flush()
-    extra='<div class="team-tags">'+''.join('<span>'+x+'</span>' for x in ['Marketing','Sales','HR','Procurement','Compliance','IT','Operations'])+'</div>' if p['path']=='/about' else ''
     toc = [line.removeprefix('## ') for line in p['lines'] if line.startswith('## ')]
     sidebar = ''
     if toc:
@@ -328,7 +393,8 @@ def detail(p):
             '<li>' + a(heading, '#' + heading_id(heading), '') + '</li>' for heading in toc
         ) + '</ul></nav></aside>'
     layout = 'article-layout' if sidebar else 'article-layout article-layout-single'
-    return head+'<section class="section"><div class="container '+layout+'">'+sidebar+'<article>'+''.join(body)+extra+'</article></div></section>'+cta()
+    section_class = 'section privacy-policy' if privacy else 'section'
+    return head+'<section class="'+section_class+'"><div class="container '+layout+'">'+sidebar+'<article>'+''.join(body)+'</article></div></section>'+('' if privacy else cta())
 def contact(p):
     head,_ = intro(p)
     email = esc(next(line.removeprefix('Email  ') for line in p['lines'] if line.startswith('Email  ')))
@@ -367,6 +433,14 @@ def contact(p):
         </form>
     </div></section>'''
 def document(title, main, path, metadata=''):
+    consent = f'''<section class="privacy-banner" aria-labelledby="privacy-banner-title" data-analytics-src="{esc(ANALYTICS_SCRIPT_PATH)}" hidden>
+    <h2 id="privacy-banner-title">Your privacy choices</h2>
+    <p>Allow optional analytics to help us improve your experience. You can change your choice anytime in the footer. <a href="/privacy/">Privacy policy</a></p>
+    <div class="privacy-actions">
+        <button type="button" class="privacy-choice" data-consent="declined">Decline</button>
+        <button type="button" class="privacy-choice" data-consent="accepted">Accept analytics</button>
+    </div>
+</section>'''
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -383,11 +457,60 @@ def document(title, main, path, metadata=''):
     <script src="/assets/config.js" defer></script>
     <script src="/assets/site.js" defer></script>
 </head>
-<body>{nav(path)}<main id="main">{main}</main>{footer()}</body>
+<body>{nav(path)}<main id="main">{main}</main>{footer()}{consent}</body>
 </html>'''
 
 def canonical_url(path):
     return SITE_URL + path.rstrip('/') + '/'
+
+def structured_data(page, description):
+    path = page['path']
+    url = canonical_url(path)
+    home_url = canonical_url('/')
+    org_id = home_url + '#organization'
+    site_id = home_url + '#website'
+    organization = {
+        '@type': 'Organization', '@id': org_id, 'name': 'INGENrx Consulting',
+        'legalName': 'INGENrx Consulting LLC', 'alternateName': 'INGENrx', 'url': home_url,
+        'logo': SITE_URL + '/assets/logo.svg', 'email': 'contact@ingenrx.com',
+        'description': by_path['/']['description'],
+        'sameAs': ['https://www.linkedin.com/company/ingenrx/home/'],
+    }
+    website = {'@type': 'WebSite', '@id': site_id, 'name': 'INGENrx Consulting',
+               'alternateName': 'INGENrx', 'url': home_url, 'publisher': {'@id': org_id}, 'inLanguage': 'en'}
+    page_type = {'/about': 'AboutPage', '/contact': 'ContactPage', '/services': 'CollectionPage',
+                 '/industries': 'CollectionPage', '/project-examples': 'CollectionPage',
+                 '/insights': 'CollectionPage'}.get(path, 'WebPage')
+    webpage = {'@type': page_type, '@id': url + '#webpage', 'url': url, 'name': page['title'],
+               'description': description, 'isPartOf': {'@id': site_id}, 'publisher': {'@id': org_id},
+               'inLanguage': 'en'}
+    graph = [organization, website, webpage]
+    if path != '/':
+        segments = path.strip('/').split('/')
+        ancestors = ['/' + '/'.join(segments[:i]) for i in range(1, len(segments))]
+        trail = [('/', 'Home')] + [(ancestor, by_path[ancestor]['name']) for ancestor in ancestors]
+        label = 'Contact' if path == '/contact' else page['name']
+        trail.append((path, label))
+        breadcrumb_id = url + '#breadcrumbs'
+        graph.append({'@type': 'BreadcrumbList', '@id': breadcrumb_id, 'itemListElement': [
+            {'@type': 'ListItem', 'position': i, 'name': name, 'item': canonical_url(route)}
+            for i, (route, name) in enumerate(trail, 1)]})
+        webpage['breadcrumb'] = {'@id': breadcrumb_id}
+    if path.startswith('/services/'):
+        service_id = url + '#service'
+        graph.append({'@type': 'Service', '@id': service_id, 'url': url, 'name': page['name'],
+                      'serviceType': page['name'], 'description': description, 'provider': {'@id': org_id}})
+        webpage['mainEntity'] = {'@id': service_id}
+    elif path.startswith('/project-examples/'):
+        project_id = url + '#case-study'
+        graph.append({'@type': 'CreativeWork', '@id': project_id, 'url': url, 'name': page['name'],
+                      'description': description, 'genre': 'Case study', 'creator': {'@id': org_id},
+                      'mainEntityOfPage': {'@id': webpage['@id']}})
+        webpage['mainEntity'] = {'@id': project_id}
+    elif path in ('/', '/about'):
+        webpage['about'] = {'@id': org_id}
+    data = json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False).replace('<', '\\u003c')
+    return '\n    <script type="application/ld+json">' + data + '</script>'
 
 def render(p):
     path=p['path']
@@ -399,7 +522,8 @@ def render(p):
     elif path=='/project-examples': main=projects_index(p)
     elif 'study' in p: main=case_detail(p)
     else: main=detail(p)
-    description = esc(intro(p)[1] or p['lines'][0])
+    description_text = p.get('description') or (intro(p)[1] or p['lines'][0])
+    description = esc(description_text)
     url = esc(canonical_url(path))
     metadata = f'''
     <meta name="description" content="{description}">
@@ -407,13 +531,18 @@ def render(p):
     <meta property="og:description" content="{description}">
     <meta property="og:type" content="{'article' if 'study' in p else 'website'}">
     <meta property="og:site_name" content="INGENrx Consulting">
+    <meta property="og:locale" content="en_US">
+    <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="{url}">
     <meta property="og:url" content="{url}">
     <meta property="og:image" content="{esc(SITE_URL)}/assets/social-preview.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Colleagues discussing a workflow at a whiteboard">
-    <meta name="twitter:card" content="summary_large_image">'''
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{esc(p['title'])}">
+    <meta name="twitter:description" content="{description}">
+    <meta name="twitter:image" content="{esc(SITE_URL)}/assets/social-preview.jpg">''' + structured_data(p, description_text)
     target = OUT / path.strip('/') / 'index.html'
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(document(p['title'], main, path, metadata))
@@ -435,6 +564,6 @@ sitemap_pages = ''.join(f'  <url><loc>{esc(canonical_url(page["path"]))}</loc></
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + sitemap_pages + '</urlset>\n'
 )
-(OUT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n')
+(OUT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nDisallow: /api/\n\nUser-agent: OAI-SearchBot\nAllow: /\nDisallow: /api/\n\nSitemap: {SITE_URL}/sitemap.xml\n')
 
 print(f'Built {len(published_pages)} pages.')

@@ -6,6 +6,40 @@ with sync_playwright() as p:
     page = browser.new_page(viewport={'width':1440,'height':1000}, device_scale_factor=1)
     errors = []
     page.on('pageerror', lambda e: errors.append(str(e)))
+    analytics_requests = []
+    def analytics_response(route):
+        analytics_requests.append(route.request.url)
+        route.fulfill(content_type='application/javascript', body="window.testAnalyticsFilter = window.vaq.find(args => args[0] === 'beforeSend')[1];")
+    page.route('**/_vercel/insights/script.js', analytics_response)
+    page.set_viewport_size({'width':320,'height':844})
+    page.goto('http://localhost:4173/', wait_until='networkidle')
+    banner = page.locator('.privacy-banner')
+    assert banner.is_visible()
+    assert banner.bounding_box()['width'] <= 296
+    assert not analytics_requests
+    page.get_by_role('button', name='Decline', exact=True).click()
+    assert banner.is_hidden()
+    page.goto('http://localhost:4173/privacy/', wait_until='networkidle')
+    assert banner.is_hidden()
+    assert not analytics_requests
+    page.get_by_role('button', name='Privacy preferences').click()
+    assert banner.is_visible()
+    page.get_by_role('button', name='Accept analytics').click()
+    assert banner.is_hidden()
+    if banner.get_attribute('data-analytics-src') == '/_vercel/insights/script.js':
+        page.wait_for_function('typeof window.testAnalyticsFilter === "function"')
+        assert page.evaluate('window.testAnalyticsFilter({url:location.href}) !== null')
+        assert len(analytics_requests) == 1
+    page.get_by_role('button', name='Privacy preferences').click()
+    page.get_by_role('button', name='Decline', exact=True).click()
+    assert banner.is_hidden()
+    if analytics_requests:
+        assert page.evaluate('window.testAnalyticsFilter({url:location.href}) === null')
+    request_count = len(analytics_requests)
+    page.goto('http://localhost:4173/', wait_until='networkidle')
+    assert banner.is_hidden()
+    assert len(analytics_requests) == request_count
+    print('Privacy banner, stored preference, analytics consent and withdrawal passed.')
     for width in (390, 1440):
         page.set_viewport_size({'width':width, 'height':900})
         for route in ('/', '/services/digital-transformation/'):
@@ -67,9 +101,15 @@ with sync_playwright() as p:
     keyboard_dropdown.locator('.nav-item').first.wait_for(state='visible')
     page.keyboard.press('Escape')
     print('Header scroll states, stable geometry, and navigation dropdowns passed.')
-    for width in (320, 390, 768, 1024, 1440):
+    for width in (320, 390, 768, 901, 1024, 1440):
         page.set_viewport_size({'width':width, 'height':844})
         assert page.evaluate('document.documentElement.scrollWidth') <= width, f'Home overflow at {width}'
+        logo_inset = page.locator('.brand').bounding_box()['x'] - page.locator('.nav-wrap').bounding_box()['x']
+        assert logo_inset >= (30 if width <= 640 else 32 if width <= 900 else 35 if width <= 1150 else 37), f'Header logo inset at {width}'
+        assert page.locator('.nav-wrap').bounding_box()['height'] - page.locator('.brand').bounding_box()['height'] >= 19, f'Header logo vertical spacing at {width}'
+        if width > 900:
+            last_link = page.locator('.nav-dropdown').last.bounding_box()
+            assert page.locator('.nav-cta').bounding_box()['x'] - (last_link['x'] + last_link['width']) >= 12, f'Header contact button spacing at {width}'
         assert page.locator('.immersive-hero').bounding_box()['height'] >= 844, f'Hero leaves a white strip at {width}'
         for tab in page.get_by_role('tab').all():
             tab.click()
@@ -107,7 +147,8 @@ with sync_playwright() as p:
         else:
             pending_requests.append(route)
     page.route('**/api/inquiry/', inquiry_response)
-    page.goto('http://localhost:4173/contact/')
+    page.goto('http://localhost:4173/contact/?utm_source=test&utm_medium=referral&utm_campaign=launch')
+    assert page.locator('.footer-legal a').get_attribute('href') == '/privacy/'
     page.get_by_label('Name', exact=True).fill('Test visitor')
     page.get_by_label('Work email').fill('test@example.com')
     page.get_by_label('Organization', exact=True).fill('Example company')
@@ -133,6 +174,9 @@ with sync_playwright() as p:
     assert submissions[0] == submissions[1]
     assert submissions[1]['organization'] == 'Example company'
     assert submissions[1]['email'] == 'test@example.com'
+    assert submissions[1]['context']['utmSource'] == 'test'
+    assert submissions[1]['context']['utmMedium'] == 'referral'
+    assert submissions[1]['context']['utmCampaign'] == 'launch'
     assert fallback.is_hidden()
     page.get_by_role('button', name='Send another inquiry').click()
     assert page.get_by_label('Organization').input_value() == ''
@@ -148,6 +192,7 @@ with sync_playwright() as p:
     assert not errors, errors
     print(f'All {len(pages)} pages passed mobile overflow and heading checks; no JavaScript errors.')
     rotation = browser.new_page(viewport={'width':1440,'height':900}, reduced_motion='no-preference')
+    rotation.add_init_script("localStorage.setItem('ingenrx-analytics-consent-v1', 'declined')")
     rotation.clock.install()
     rotation.goto('http://localhost:4173/', wait_until='networkidle')
     photos = rotation.locator('.hero-photograph')
@@ -184,4 +229,14 @@ with sync_playwright() as p:
     assert active_slide() == stopped_at
     rotation.close()
     print('Six-second hero cycling, manual selection, off-screen pause, and reduced motion passed.')
+    page.goto('http://localhost:4173/', wait_until='networkidle')
+    for width in (1440, 390):
+        page.set_viewport_size({'width':width, 'height':844})
+        footer = page.locator('.site-footer')
+        assert footer.get_by_role('link', name='contact@ingenrx.com').get_attribute('href') == 'mailto:contact@ingenrx.com'
+        assert footer.get_by_role('link', name='LinkedIn').get_attribute('href') == 'https://www.linkedin.com/company/ingenrx/home/'
+        assert footer.get_by_role('button', name='Privacy preferences').is_visible()
+        assert page.evaluate('document.documentElement.scrollWidth') <= width
+        footer.screenshot(path=f'/tmp/ingenrx-footer-{width}.png')
+    print('Footer navigation, contact, privacy and responsive layout passed.')
     browser.close()

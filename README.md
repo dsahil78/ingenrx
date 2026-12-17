@@ -1,6 +1,6 @@
 # INGENrx website
 
-A responsive, 32-page static website built from the supplied publication copy, with a Vercel function for contact submissions. The design uses the official brand colors and an SVG exported from the supplied Illustrator logo. The original brand files remain unchanged.
+A responsive, 33-page static website built from the supplied publication copy, with a Vercel function for contact submissions. The design uses the official brand colors and an SVG exported from the supplied Illustrator logo. The original brand files remain unchanged.
 
 ## Local preview
 
@@ -33,11 +33,19 @@ The contact form posts to the Vercel function at `api/inquiry.mjs`. Google Apps 
 
 The contact form offers a prefilled email draft when online submission is unavailable. Once connected, a submission is confirmed after its row is saved. Email delivery is recorded separately, so an email failure still leaves the inquiry in the sheet. Use `npx vercel dev` for local testing with the function. `npm run dev` serves the static frontend for preview.
 
+New inquiries include country and region codes from Vercel, coarse device, browser and operating-system categories, the referring page or external origin, and available UTM source, medium and campaign labels. Referral and campaign data describe the contact-page visit and may be empty or reflect internal navigation. The script appends nine columns after the original seven when `setup` runs, preserving historical inquiries and email status. Raw IP addresses and full user-agent strings are excluded from inquiry records.
+
 For an existing linked spreadsheet, replace the script with the latest `integrations/google-sheets.gs`, save, and rerun `setup`. Use Deploy → Manage deployments → Edit → New version to update the existing web app. Its `/exec` URL and shared secret remain valid. Pending notifications are picked up by the recovery task if the immediate background request fails. If a notification is marked Failed, the stored inquiry is available for manual follow-up, and an interrupted Sending status can be reviewed in the sheet.
 
 Setup references: [Google Apps Script web apps](https://developers.google.com/apps-script/guides/web), [script properties](https://developers.google.com/apps-script/guides/properties), and [Vercel environment variables](https://vercel.com/docs/environment-variables).
 
 Set `bookingUrl` in `assets/config.js` to connect discovery-call buttons to an HTTPS scheduling page. With an empty setting, those buttons link to the contact page.
+
+## Visitor analytics
+
+Enable Web Analytics in the Vercel project dashboard and redeploy. The build reads Vercel's automatically supplied analytics script path from `VERCEL_OBSERVABILITY_CLIENT_CONFIG`, falling back to `/_vercel/insights/script.js` on Vercel. The optional `ANALYTICS_SCRIPT_PATH` environment variable overrides that path. The privacy banner loads the analytics script only after a visitor accepts analytics. Visitors can change their stored preference using the footer button. Vercel's Analytics tab shows aggregate traffic, page views, device, location and referral breakdowns. See [Vercel Web Analytics setup](https://vercel.com/docs/analytics/quickstart) and [dynamic client configuration](https://vercel.com/docs/analytics/package#dynamic-configuration).
+
+The footer and consent banner link to `/privacy/`, which describes the analytics and inquiry data handling. Review the notice against actual access, processing and retention practices before publication.
 
 ## Design and content
 
@@ -85,7 +93,11 @@ Typography uses Google Fonts with local system fallbacks.
 
 ## Deploy on Vercel
 
-The build uses `https://ingenrx.com` for canonical links, link previews, and `sitemap.xml`. Set the optional build environment variable `SITE_URL` to override that HTTPS origin.
+The build uses `https://www.ingenrx.com` for canonical links, link previews, structured data and `sitemap.xml`, matching the production redirect from `https://ingenrx.com`. Set the optional build environment variable `SITE_URL` to override that HTTPS origin when the production domain changes.
+
+### Search and answer engines
+
+Page titles and descriptions are maintained on route lines in `content/website-copy.txt`; case studies use their summaries in `content/case-studies.json`. The build publishes crawlable HTML, a sitemap and robots.txt, as well as organization, website, page, service, case study and breadcrumb structured data. Search crawlers, including OAI-SearchBot, can access the public pages. Use Google Search Console and Bing Webmaster Tools to submit `https://www.ingenrx.com/sitemap.xml` and verify indexing and real-world page experience after deployment.
 
 Import the website repository into Vercel. The checked-in `vercel.json` configures:
 
@@ -98,7 +110,7 @@ Import the website repository into Vercel. The checked-in `vercel.json` configur
 
 Use the folder containing `vercel.json` as the Vercel Root Directory. If the imported repository is this `ingenrx-site` folder, leave Root Directory at its default (`.`). If your repository contains the parent `IngenRX` folder, select `ingenrx-site` instead.
 
-Vercel's build image includes Python for the static build. The contact form runs on a Node.js Vercel Function. All 32 page routes are exported as directories containing `index.html`. `trailingSlash: true` matches the site's links, so nested URLs such as `/services/digital-transformation/web-development/` can be loaded directly. The root `404.html` supplies the not-found page.
+Vercel's build image includes Python for the static build. The contact form runs on a Node.js Vercel Function. All 33 page routes are exported as directories containing `index.html`. `trailingSlash: true` matches the site's links, so nested URLs such as `/services/digital-transformation/web-development/` can be loaded directly. The root `404.html` supplies the not-found page.
 
 You can also deploy from this folder using the Vercel CLI:
 

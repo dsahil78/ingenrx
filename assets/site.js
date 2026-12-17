@@ -1,3 +1,59 @@
+const privacyBanner = document.querySelector('.privacy-banner');
+if (privacyBanner) {
+  const preferenceKey = 'ingenrx-analytics-consent-v1';
+  const preferencesButton = document.querySelector('.privacy-preferences');
+  let preference = '';
+  let analyticsStarted = false;
+  let openedFromFooter = false;
+  let storageUnavailable = false;
+
+  function storedPreference() {
+    if (storageUnavailable) return preference;
+    try { return localStorage.getItem(preferenceKey) || ''; }
+    catch { return preference; }
+  }
+
+  function startAnalytics() {
+    const path = privacyBanner.dataset.analyticsSrc;
+    if (!path || analyticsStarted || storedPreference() !== 'accepted') return;
+    analyticsStarted = true;
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    window.va('beforeSend', event => storedPreference() === 'accepted' ? event : null);
+    const script = document.createElement('script');
+    script.src = path;
+    script.async = true;
+    document.head.append(script);
+  }
+
+  function syncPreference() {
+    preference = storedPreference();
+    privacyBanner.hidden = preference === 'accepted' || preference === 'declined';
+    startAnalytics();
+  }
+
+  privacyBanner.querySelectorAll('[data-consent]').forEach(button => {
+    button.addEventListener('click', () => {
+      preference = button.dataset.consent;
+      try { localStorage.setItem(preferenceKey, preference); } catch { storageUnavailable = true; }
+      privacyBanner.hidden = true;
+      startAnalytics();
+      if (openedFromFooter) preferencesButton.focus();
+      openedFromFooter = false;
+    });
+  });
+  preferencesButton.hidden = false;
+  preferencesButton.addEventListener('click', () => {
+    openedFromFooter = true;
+    privacyBanner.hidden = false;
+    privacyBanner.querySelector('button').focus();
+  });
+  window.addEventListener('storage', event => {
+    if (event.key === preferenceKey || event.key === null) syncPreference();
+  });
+  window.addEventListener('pageshow', syncPreference);
+  syncPreference();
+}
+
 const menuButton = document.querySelector('.menu-toggle');
 const nav = document.querySelector('#primary-nav');
 const header = document.querySelector('.site-header');
@@ -240,6 +296,18 @@ if (form) {
 
     submissionId ??= crypto.randomUUID();
     const data = Object.fromEntries(new FormData(form));
+    const params = new URLSearchParams(location.search);
+    const previousPage = document.referrer ? new URL(document.referrer) : null;
+    const campaign = name => {
+      const value = params.get(name);
+      return value && /^[a-z0-9 ._-]{1,80}$/i.test(value) ? value : '';
+    };
+    const context = {
+      referrer: previousPage ? (previousPage.origin === location.origin ? previousPage.origin + previousPage.pathname : previousPage.origin).slice(0, 500) : '',
+      utmSource: campaign('utm_source'),
+      utmMedium: campaign('utm_medium'),
+      utmCampaign: campaign('utm_campaign'),
+    };
     const subject = encodeURIComponent('Discovery inquiry from ' + data.organization);
     const body = encodeURIComponent(`Name: ${data.name}\nEmail: ${data.email}\nOrganization: ${data.organization}\n\n${data.message}`);
     emailFallback.href = `${document.querySelector('#contact-email').getAttribute('href')}?subject=${subject}&body=${body}`;
@@ -253,7 +321,7 @@ if (form) {
       const result = await fetch(form.action, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...data, submissionId }),
+        body: JSON.stringify({ ...data, submissionId, context }),
         signal: AbortSignal.timeout(16000),
         keepalive: true,
       });
