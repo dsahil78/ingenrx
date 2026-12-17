@@ -220,6 +220,7 @@ if (form) {
   form.addEventListener('input', () => {
     submissionId = undefined;
     status.textContent = '';
+    status.classList.remove('is-error', 'is-pending', 'is-success');
     emailFallback.hidden = true;
   });
   form.addEventListener('submit', async event => {
@@ -233,9 +234,10 @@ if (form) {
     emailFallback.href = `${document.querySelector('#contact-email').getAttribute('href')}?subject=${subject}&body=${body}`;
     emailFallback.hidden = true;
     fields.disabled = true;
-    button.textContent = 'Sending…';
-    status.textContent = 'Sending your inquiry…';
-    status.classList.remove('is-error');
+    button.textContent = 'Submitting…';
+    status.textContent = 'Saving your inquiry…';
+    status.classList.remove('is-error', 'is-success');
+    status.classList.add('is-pending');
 
     try {
       const result = await fetch(form.action, {
@@ -254,11 +256,13 @@ if (form) {
       form.reset();
       submissionId = undefined;
       status.textContent = payload.message;
+      status.classList.add('is-success');
     } catch {
       status.textContent = fallback;
       status.classList.add('is-error');
       emailFallback.hidden = false;
     } finally {
+      status.classList.remove('is-pending');
       fields.disabled = false;
       button.textContent = 'Send inquiry';
     }

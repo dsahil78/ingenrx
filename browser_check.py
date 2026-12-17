@@ -96,6 +96,7 @@ with sync_playwright() as p:
     page.get_by_role('navigation').get_by_role('link', name='Process Mapping', exact=True).click()
     assert page.url.endswith('/services/process-mapping/')
     submissions = []
+    pending_requests = []
     def inquiry_response(route):
         if route.request.method == 'GET':
             route.fulfill(json={'available': True})
@@ -104,7 +105,7 @@ with sync_playwright() as p:
         if len(submissions) == 1:
             route.fulfill(status=502, json={'message': 'Please try again or email us directly.'})
         else:
-            route.fulfill(status=200, json={'message': 'Thanks. We’ve received your inquiry.'})
+            pending_requests.append(route)
     page.route('**/api/inquiry/', inquiry_response)
     page.goto('http://localhost:4173/contact/')
     page.get_by_label('Name', exact=True).fill('Test visitor')
@@ -119,8 +120,13 @@ with sync_playwright() as p:
     fallback = page.get_by_role('link', name='Open in email app')
     assert fallback.is_visible()
     assert fallback.get_attribute('href').startswith('mailto:contact@ingenrx.com?')
-    button.click()
+    with page.expect_request('**/api/inquiry/'):
+        button.click()
+    status.get_by_text('Saving your inquiry…').wait_for()
+    assert page.get_by_role('button', name='Submitting…').is_disabled()
+    pending_requests[0].fulfill(status=200, json={'message': 'Thanks. We’ve received your inquiry.'})
     status.get_by_text('Thanks. We’ve received your inquiry.').wait_for()
+    assert status.evaluate("el => el.classList.contains('is-success')")
     assert page.locator('#contact-email').get_attribute('href') == 'mailto:contact@ingenrx.com'
     assert submissions[0] == submissions[1]
     assert submissions[1]['organization'] == 'Example company'

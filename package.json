@@ -7,5 +7,8 @@
     "predev": "npm run build",
     "dev": "python3 -m http.server 4173 --directory dist",
     "check": "python3 check.py"
+  },
+  "dependencies": {
+    "@vercel/functions": "^4.0.3"
   }
 }

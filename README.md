@@ -1,10 +1,10 @@
 # INGENrx website
 
-A responsive, dependency-free, 32-page static website built from the supplied publication copy. The design uses the official brand colors and an SVG exported from the supplied Illustrator logo. The original brand files remain unchanged.
+A responsive, 32-page static website built from the supplied publication copy, with a Vercel function for contact submissions. The design uses the official brand colors and an SVG exported from the supplied Illustrator logo. The original brand files remain unchanged.
 
 ## Local preview
 
-Requires Node.js/npm and Python 3.9 or later; no additional packages are needed. Run `npm run dev`, then visit http://localhost:4173. Starting the dev server builds and validates the site first.
+Requires Node.js/npm and Python 3.9 or later. Run `npm ci` to install the Vercel function dependency, then `npm run dev` and visit http://localhost:4173. Starting the dev server builds and validates the site first.
 
 ## Editing
 
@@ -21,17 +21,19 @@ Run `npm run build` after editing source files. This generates all pages, copies
 
 ## Contact configuration
 
-The contact form posts to the Vercel function at `api/inquiry.mjs`. A Google Apps Script records each submission in a private spreadsheet before sending an email notification to `contact@ingenrx.com`. The notification uses the visitor's email as the reply-to address. The `Inquiries` tab shows a timestamp, contact details, message, and email status for each submission.
+The contact form posts to the Vercel function at `api/inquiry.mjs`. Google Apps Script records each submission in a private spreadsheet. Once that save is confirmed, the website responds and Vercel requests an email notification in the background using `waitUntil`. The notification goes to `contact@ingenrx.com` with the visitor's email as the reply-to address. The `Inquiries` tab shows a timestamp, contact details, message, and email status for each submission.
 
 ### Connect the private Google Sheet
 
 1. Create a private Google Sheet from the Google account that should own the inquiries and send notifications.
-2. Open Extensions → Apps Script. Copy `integrations/google-sheets.gs` into the editor, save, and run the `setup` function. Authorize access to the spreadsheet and MailApp. This creates the headers and records the spreadsheet ID.
+2. Open Extensions → Apps Script. Copy `integrations/google-sheets.gs` into the editor, save, and run the `setup` function. Authorize access to the spreadsheet, MailApp, and the scheduled task. This creates the headers, records the spreadsheet ID, and installs a five-minute recovery task for pending email notifications.
 3. Generate a random shared secret using `openssl rand -hex 32`. In Apps Script Project Settings, add the script property `INQUIRY_SHARED_SECRET` with that value.
 4. Deploy the script as a web app, choosing to execute as the owner and allow access to anyone. The spreadsheet itself stays private. The script validates the shared secret before writing any data. Copy the deployment URL ending in `/exec`.
 5. In the Vercel project, set `INQUIRY_SHEET_URL` to the deployment URL and `INQUIRY_SHARED_SECRET` to the same secret. Keep these server-side environment variables private. Redeploy the website.
 
 The contact form offers a prefilled email draft when online submission is unavailable. Once connected, a submission is confirmed after its row is saved. Email delivery is recorded separately, so an email failure still leaves the inquiry in the sheet. Use `npx vercel dev` for local testing with the function. `npm run dev` serves the static frontend for preview.
+
+For an existing linked spreadsheet, replace the script with the latest `integrations/google-sheets.gs`, save, and rerun `setup`. Use Deploy → Manage deployments → Edit → New version to update the existing web app. Its `/exec` URL and shared secret remain valid. Pending notifications are picked up by the recovery task if the immediate background request fails. If a notification is marked Failed, the stored inquiry is available for manual follow-up, and an interrupted Sending status can be reviewed in the sheet.
 
 Setup references: [Google Apps Script web apps](https://developers.google.com/apps-script/guides/web), [script properties](https://developers.google.com/apps-script/guides/properties), and [Vercel environment variables](https://vercel.com/docs/environment-variables).
 
@@ -92,7 +94,7 @@ Import the website repository into Vercel. The checked-in `vercel.json` configur
 | Framework preset | Other |
 | Build command | `npm run build` |
 | Output directory | `dist` |
-| Install command | Empty; no dependencies to install |
+| Install command | `npm ci` |
 
 Use the folder containing `vercel.json` as the Vercel Root Directory. If the imported repository is this `ingenrx-site` folder, leave Root Directory at its default (`.`). If your repository contains the parent `IngenRX` folder, select `ingenrx-site` instead.
 

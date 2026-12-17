@@ -1,3 +1,5 @@
+import { waitUntil } from '@vercel/functions';
+
 const fieldLimits = { name: 120, email: 254, organization: 160, message: 4000 };
 const emailPattern = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/;
 const submissionPattern = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i;
@@ -5,6 +7,22 @@ const maxPayloadBytes = 24576;
 
 function response(status, message, headers = {}) {
   return Response.json({ message }, { status, headers: { 'Cache-Control': 'no-store', ...headers } });
+}
+
+async function sendNotification(sheetUrl, secret, submissionId) {
+  try {
+    const result = await fetch(sheetUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ operation: 'notify', secret, submissionId }),
+      signal: AbortSignal.timeout(12000),
+    });
+    if (!result.ok || (await result.json()).notified !== true) {
+      console.error('Inquiry notification pending or failed.');
+    }
+  } catch {
+    console.error('Inquiry notification could not be requested.');
+  }
 }
 
 export default {
@@ -63,13 +81,24 @@ export default {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           ...fields,
+          operation: 'save',
           submissionId: payload.submissionId,
           secret,
         }),
         signal: AbortSignal.timeout(12000),
       });
-      if (delivery.ok && (await delivery.json()).saved === true) {
-        return response(200, 'Thanks. We’ve received your inquiry.');
+      if (delivery.ok) {
+        const saved = await delivery.json();
+        if (saved.saved === true) {
+          if (saved.notificationPending === true) {
+            try {
+              waitUntil(sendNotification(sheetUrl, secret, payload.submissionId));
+            } catch {
+              console.error('Inquiry notification will be handled by the scheduled Google task.');
+            }
+          }
+          return response(200, 'Thanks. We’ve received your inquiry.');
+        }
       }
       console.error('Inquiry could not be saved.', delivery.status);
     } catch {
